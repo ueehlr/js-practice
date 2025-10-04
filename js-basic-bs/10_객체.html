@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>객체활용하기</title>
+</head>
+<body>
+    <h2>객체 선언과 사용하기</h2>
+    <p>
+        js에서 객체는 key:value형식의 구조를 가진다.<br>
+        객체에 선언된 key는 하나의 변수로 보면 됨. 모든 자료형을 저장할 수 있다.<br>
+        key에 함수가 저장이 되면 멤버메소드로 보면 됨.<br>
+        key값은 중복이 불가능함. 덮어쓰기 됨.
+    </p>
+    <h3>
+        객체 생성하기
+    </h3>
+    <p>
+        1. 리터럴로 생성하기 : {}
+        2. 함수를 이용하는 방법
+            - 객체를 반환하는 일반 선언적함수를 이용 -> 함수를 호출해서 반환값을 받음
+            - 생성자 함수를 이용하는 방법 -> new연산자로 생성
+        3. class예약어를 이용하는 방식
+    </p>
+    <h3>리터럴로 생성하기</h3>
+    <script>
+        let obj={};
+        console.log(obj, typeof obj);
+        //생성과 동시에 초기화하기
+        obj={
+            name:"유병승",
+            age:19,
+            hobby:["코딩","독서","영화"],
+            item:{
+                name:"컴퓨터",
+                price:250
+            },
+            getString:function(){
+                return this.name+" "+this.age+" "+this.hobby;
+            }
+        }
+        console.log(obj);
+        //생성된 객체에 접근하기
+        //객체에 접근할때는 key값을 이용해서 접근
+        //객체명.key값 / 객체명['key값']
+        console.log(obj.name);
+        console.log(obj['name']);
+
+        //변수에 저장된 값을 key로 value를 가져올 수도 있다
+        let k="age";
+        console.log(obj.k);
+        console.log(obj[k]);
+
+        //객체에 저장된 배열, 함수, 객체 가져오기
+        console.log(obj.hobby[1]);
+        console.log(obj['hobby'][1]);
+        let result=obj.getString();
+        console.log(result);
+        console.log(obj.item.name);
+        console.log(obj['item']['name']);
+
+        //객체 저장된 key 순회하기
+        //for in문을 이용
+        //for(let k in 객체명){}
+        for(let k in obj){
+            console.log(k, obj[k]);
+        }
+    </script>
+
+    <h2>함수를 이용해서 객체 생성하기</h2>
+    <script>
+        //학생정보를 저장할수 있는 객체만들기
+        //이름,나이,학년, 반, 번호
+        //유병승,19,1,3,3
+        //강요한,24,2,3,1
+        //최헌수,23,2,3,4
+        let yoo={name:"유병승",age:19,grade:1,classNumber:3,number:3};
+        let kang={name:"강요한",age:24,grade:1,classNumber:3,number:3};
+        let choi={name:"최헌수",age:23,grade:1,classNumber:3,number:3};
+
+        yoo=getStudent("유병승",19,1,3,3);
+        console.log(yoo.toString());
+        function getStudent(name,age,grade,classNumber,number){
+            let s={
+                name:name,
+                age:age,
+                grade:grade,
+                classNumber:classNumber,
+                number:number,
+                toString:function(){
+                    return this.name+" "+this.age+" "+this.grade+" "+this.classNumber+" "+this.number;
+                }
+            };
+            return s;
+        }
+    </script>
+
+
+    <h3>생성자 함수를 이용하기</h3>
+    <p>
+        자바의 생성자와 동일한 기능의 함수를 정의<br>
+        생성자함수명은 첫글자를 대문자로 선언<br>
+        new 연산자를 이용해서 생성자함수를 호출<br>
+        내부 속성을 this예약어를 이용해서 선언<br>
+        prototype을 이용할 수 있다.
+    </p>
+    <script>
+        function Person(name,age,height,address,gender){
+            //객체 속성설정하기
+            this.name=name;
+            this.age=age;
+            this.height=height;
+            this.address=address;
+            this.gender=gender;
+            //객체 메소드설정하기
+            // this.toString=function(){
+            //     return this.name+this.age+this.height+this.address+this.gender;
+            // }
+        }
+        let p=new Person("강요한",24,195.3,'경기도 안산시','남');
+        console.log(p);
+        let p1=new Person("최헌수",23,183.2,'경기도 안산시','남');
+        console.log(p1);
+        
+        //생성자함수는 원시타입(prototype)에 공통의 메소드를 선언해서 관리할 수 있음
+        // Person.prototype.toString=function(){
+        //     return this.name+" "+this.age+" "+this.height+" "+this.address+" "+this.gender;
+        // }
+
+        console.log(p.toString());
+        console.log(p1.toString());
+
+
+        console.log(Object.getPrototypeOf(p));
+        let arr=[];
+        console.log(Object.getPrototypeOf(arr));
+        console.log(p.__proto__);
+        p.__proto__.getName=function(){
+            return this.name;
+        }
+        console.log(p);
+        console.log(p1);
+    </script>
+
+    <h3>생성된 객체에 새로운 속성 추가 및 삭제</h3>
+    <p>
+        생성된 객체에 새로운속성은 객체명.신규속성명=값;
+        삭제 : delete예약어를 이용해서 삭제
+    </p>
+    <script>
+        let objTest={};
+        console.log(objTest);
+        objTest.title="점심먹고 졸지마요!!";
+        objTest.calc=(su,su2)=>su+su2;
+        console.log(objTest);
+        // p.weight=64.5;
+        p.__proto__.weight=64.5;
+        console.log(p.weight);
+        console.log(p1.weight);
+
+        //추가속성을 삭제하기
+        //delete
+        delete objTest.calc;
+        console.log(objTest);
+    </script>
+
+    <h3>객체변경 금지하기</h3>
+    <p>
+         js에서 제공하는 Object객체의 static 메소드를이용<br>
+        1. Object.freeze() : 객체의 추가, 수정, 삭제 모두 안됨.<br>
+        2. Object.seal() : 수정만<br>
+        3. Object.preventExctension() : 삭제, 수정이 가능<br>
+        * 에러메세지를 출력하지않음 
+    </p>
+    <script>
+        let freezeObj={name:"test",content:"contentTest"};
+        Object.freeze(freezeObj);
+        freezeObj.name="바꿨다";
+        freezeObj.count=100;
+        delete freezeObj.name;
+        console.log(freezeObj);
+
+        let sealObj={name:"test",content:"contentTest"};
+        Object.seal(sealObj);
+        sealObj.name="seal";
+        sealObj.count=100;
+        delete sealObj.content;
+        console.log(sealObj);
+
+
+        let preventObj={name:"test",content:"contentTest"};
+        Object.preventExtensions(preventObj);
+        preventObj.name="prevent";
+        preventObj.count=200;
+        delete preventObj.content;
+        console.log(preventObj);
+
+        //Object.isFrozen() : 객체가 추가, 수정, 삭제 불가능 -> freeze객체만 true
+        //Object.isSealed() : 수정가능 -> freeze, sealed true
+        //Object.isExtensible() : 변경이 가능한지 -> 모두 false
+
+
+        console.log(Object.isFrozen(freezeObj));//true
+        console.log(Object.isFrozen(sealObj));//false
+        console.log(Object.isFrozen(preventObj));//false
+        console.log(Object.isSealed(freezeObj));//true
+        console.log(Object.isSealed(sealObj));//true
+        console.log(Object.isSealed(preventObj));//false
+        console.log(Object.isExtensible(freezeObj));//false
+        console.log(Object.isExtensible(sealObj));//false
+        console.log(Object.isExtensible(preventObj));//false
+        console.log(Object.isExtensible(p));//false
+    </script>
+
+    <h3>객체배열을 이용해서 데이터를 관리</h3>
+    <script>
+        let persons=[];
+        persons.push(new Person("김혜정",26,170.1,'서울시 금천구','여'));
+        persons.push(new Person("박진형",29,163.3,'경기도 광명시','여'));
+        persons.push(new Person("이기수",27,174.3,'경기도 부천시','남'));
+        persons.push(new Person("이우석",30,185.3,'서울시 영등포','남'));
+        persons.push(new Person("김건민",25,176.5,'경기도 시흥시','남'));
+        persons=[
+            new Person("김혜정",26,170.1,'서울시 금천구','여'),
+            new Person("박진형",29,163.3,'경기도 광명시','여'),
+            new Person("이기수",27,174.3,'경기도 부천시','남'),
+            new Person("이우석",30,185.3,'서울시 영등포','남'),
+            new Person("김건민",25,176.5,'경기도 시흥시','남')
+        ]
+        
+        //기수님의 이름, 나이를 출력하기
+        console.log(persons[2].name+" "+persons[2]['age']);
+
+        //persons에 저장된 사람전체 출력하기
+        const printPerson=()=>{
+            const $result=document.getElementById("result");
+            // persons.forEach(v=>{
+            //     $result.innerHTML+=v.toString()+"<br>";
+            // });
+            // for(let i=0;i<persons.length;i++){
+            //     $result.innerHTML+=persons[i].toString()+"<br>";
+            // }
+            $result.innerHTML=persons.map(v=>"<h3>"+v+"</h3>").reduce((p,n)=>p+n);
+        }
+
+    </script>
+    <div id="result"></div>
+    <button onclick="printPerson();">사람출력하기</button>
+    <div id="personContainer">
+        <div>
+            <button onclick="printPerson2();">사람정보확인(전체)</button>
+            <button onclick="print20Person();">20대인 사람검색</button> 
+            <input type="text"><button onclick="printHeight();">키가 이상 조회</button>
+        </div>
+        <table>
+            <tbody></tbody>
+        </table>
+    </div>
+    <script>
+        const printPerson2=()=>{
+            const $table=document.querySelector("div#personContainer>table>tbody");
+            $table.innerHTML=createHeader(["이름","나이","성별","키","주소"]);
+            persons.map(v=>"<tr><td>"+v.name+"</td><td>"+v.age+"</td><td>"+v.gender+"</td><td>"+v.height
+                +"</td><td>"+v.address+"</td></tr>").forEach(v=>{
+                    $table.innerHTML+=v;
+                });
+        }
+        const print20Person=()=>{
+            const $table=document.querySelector("div#personContainer>table>tbody");
+            $table.innerHTML=createHeader(["이름","나이","성별","키","주소"]);
+            $table.innerHTML+=persons.filter(v=>v.age>=20&&v.age<30)
+                                .map(v=>"<tr><td>"+v.name+"</td><td>"+v.age+"</td><td>"+v.gender+"</td><td>"+v.height
+                                        +"</td><td>"+v.address+"</td></tr>")
+                                .reduce((p,n)=>p+n);
+        }
+        const createHeader=(header=[])=>{
+            const headerBody=header.map(v=>"<th>"+v+"</th>").reduce((p,n)=>p+n);
+            return "<tr>"+headerBody+"</tr>";
+        }
+        const printHeight=()=>{
+            const $table=document.querySelector("div#personContainer>table");
+            const height=document.querySelector("div#personContainer input[type='text']").value;
+            console.log(height);
+            $table.innerHTML=createHeader(["이름","나이","성별","키","주소"]);
+            $table.innerHTML+=persons.filter(v=>v.height>=Number(height))
+                                        .map(v=>"<tr><td>"+v.name+"</td><td>"+v.age+"</td><td>"+v.gender+"</td><td>"+v.height
+                                            +"</td><td>"+v.address+"</td></tr>")
+                                        .reduce((p,n)=>p+n);
+        }
+    </script>
+
+
+
+
+
+
+
+
+    
+</body>
+</html>

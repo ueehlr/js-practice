@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>태그가져오기</title>
+</head>
+<body>
+    <h2>html페이지에 선언된 태그 js로 가져오기</h2>
+    <p>
+        js가 제공하는 document객체를 이용해서 페이지에 선언된 태그를 js객체로 가져올 수 있다. <br>
+        js에서 모든 태그를 객체화 처리 -> DOM <br>
+        js에서 객체는 key:value형식으로 되어있음 <br>
+    </p>
+    <ol>
+        <li>
+            document.getElementsById("아이디속성값") : 태그에 설정되어 있는 id속성의 값과 
+                                                    매개변수로의 값이 일치하는 태그를 가져올 때 사용 -> 한개만 가져옴 
+        </li>
+        <li>document.getElementsByClassName("클래스 속성값") :
+            태그에 설정되어 있는 class 속성의 값과 매개변수 값이 일치하는 태그들을 가져올 때 사용
+            -> 일치하는 것 모두 가져옴(다수)
+        </li>
+        <li>
+            document.getElementsByTagName("태그명"):
+            태그명이 매개변수 값과 일치하는 태그들을 가져올 때 사용
+            -> 일치하는 것 모두 가져옴(다수)
+        </li>
+        <li>
+            document.getElementsByname("name속성값");
+            name 속성의 값과 매개변수 값이 일치하는 태그들을 가져올 때 사용
+            -> 일치하는 것 모두 가져옴(다수)
+        </li>
+        <li>
+            document.querySelector("선택자") : 선택자로 선택된 태그를 가져올때 사용 -> 1개만 가져옴            
+        </li>
+        <li>
+            document.querySelectorAll("선택자") : 선택자로 선택된 모든 태그를 가져올 때 사용 -> 다수
+        </li>
+    </ol>
+    <p>
+        태그 한개만 가져오는 함수를 이용하면 HTMLElement객체를 반환 함 <br>
+        태그 다수를 가져오는 함수를 이용하면 객체배열방식(List)으로 반환 <br>
+    </p>
+    <h2>id속성을 이용해서 태그 가져오기</h2>
+    <p id="target">p태그</p>
+    <div id="target">div</div>
+    <script>
+        var $e=document.getElementById("target");
+        console.log($e);
+        console.dir($e);
+        $e.innerHTML="내가 변경할래!";
+        //중첩됐다고 해서 둘 다 반영하지 않음 
+        // html을 수정할 수 있는 모든 
+        // 이렇게 하면 consol 창에만 출력됨 
+    </script>
+
+    <h2>class 속성을 이용해서  태그를 가져오기</h2>
+    <p>
+        태그에 설정되어 있는 class 속성의 값을 기준으로 태그객체(Element)를 가져옴<br>
+        중복값을 허용하기 때문에 여러객체를 배열방식으로 반환<br>
+        각 객체에 접근하려면 배열방식 -> 인덱스번호로 접근 <br>
+    </p>
+    <p class="a">p1 a클래스</p>
+    <span class="a b">span a,b 클래스</span>
+    <div class="c">div c클래스</div>
+    <h3 class="a b c">h3 a,b,c클래스</h3> /
+    <!-- 띄어쓰기 해야 클래스를 하나하나하나 봐주는거라 a클래스 b클래스 c클래스를 따로 봐줄 수 있음 -->
+    <script>
+        var $calssElements=document.getElementsByClassName("b c"); //class 속성에 a라는 속성이 있으면 가져와
+        console.log($calssElements);
+        //js에서 배열에 접근하는 방식은 자바와 동일함.
+        console.log($calssElements[0]);
+        console.log($calssElements[1]);
+        console.log($calssElements[0]);
+        $calssElements[0].innerHTML="이것도 내가 바꾼거";
+    </script>
+
+    <h2>태그명으로 가져오기</h2>
+    <ul>
+        <li>html</li>
+        <li>css</li>
+        <li>javascript</li>
+        <li>jquery</li>
+    </ul>
+    <script>
+        var $tagElements=document.getElementsByClassName("li"); //페이지 내에 있는 li 다 가져옴
+        console.log($tagElements);   //변수 앞에 $가 있으면 elemnent라고 생각 
+       // $tagElements[9].style.backgroundColor="margenta";
+    </script>
+
+    <h3>name속성으로 태그 가져오기</h3>
+    <input type="checkbox" name="hobby" checked value="코딩">코딩
+    <!-- checked value="코딩" 이렇게 하면 자동 체크 -->
+    <input type="checkbox" name="hobby" value="꽃구경">꽃구경
+    <input type="checkbox" name="hobby" value="맛집">맛집
+    <input type="checkbox" name="hobby" value="독서">독서
+    <input type="checkbox" name="hobby" value="숨쉬기">숨쉬기
+    <button onclick="checkData()">checked 확인</button>
+    <script>
+        function checkData(){
+        var hobbies=document.getElementsByName("hobby");
+        console.log(hobbies);
+        console.log(hobbies[0].value);  //property(여기서는 value -> 저장소)에 접근해서 정보 가져올 수 있음
+        console.log(hobbies[0].name);
+        console.log(hobbies[0].checked);
+        hobbies.array.forEach(e => {
+            console.log(e.checked);
+        });
+    }
+    </script>
+    <h2>선택자로 원하는 태그 가져오기</h2>
+    <p>
+        css에서 사용한 선택자를 이용해서 태그를 가져오는 함수를 이용<br>
+        document.querySelector() : 한개만 가져올 때 사용<br>
+        document.querySelectorAll() : 다수를 가져올 때 사용<br>
+        태그선택자, 선택자>선택자 , 선택자 선택자 ,  .명칭 , #명칭 , [속성명~=속성값] , :checked , +..등
+    </p>
+    <script>
+        // var은 타입 (확실한 형이 없는 타입 -> 동적타입)
+        // "" ''이게 들어가면 String으로 인식, int형을 넣으면 int로 인식 
+        var idselect=document.querySelector("p#target"); //"p#target" p인데 #target인거
+        console.log(idselect);
+        idselect=document.querySelector(".a"); //클래스 속성에 a가 있는 애들 중에 하나만 가져올건데 그 중에 가장 상위에 있는거 가져와
+        console.log(idselect);
+        idselect=document.querySelectorAll(".a"); //클래스 속성에 a가 있는 애들 다 가져와라
+        console.log(idselect);
+        idselect=document.querySelectorAll("[type='checkbox']");
+        console.log(idselect);
+    </script>
+
+
+
+
+
+
+
+</body>
+</html>

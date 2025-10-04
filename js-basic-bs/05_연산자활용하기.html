@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>연산자활용하기</h2>
+    <p>js에서 연산자는 java와 동일</p>
+    <h3>산술연산자</h3>
+    <script>
+        let su=10;
+        let su2=20;
+        let sustr='백';
+        let sustr2='이백';
+        console.log(su+su2);
+        console.log(su-su2);
+        console.log(su*su2);
+        console.log(su/su2);
+        console.log(su%su2);
+        console.log(sustr-sustr2);       
+    </script>
+
+    <h3>단항연산자</h3>
+    <p>
+        증가,감소연산자-> ++,--
+    </p>
+    <script>
+        let count=0;
+        count++;
+        console.log(count);
+        count--;
+        console.log(count);
+        let result=count+++10;
+        console.log(result,count);
+        result=++count+10;
+        console.log(result,count);
+    </script>
+    <h3>비교 논리연산</h3>
+    <p>
+        == : 동등비교<br>
+        != : 비동등비교<br>
+        === : 자료형까지 동등비교<br>
+        !== : 자료형까지 비동등비교<br>
+        >,<,>=,<= : 숫자 대소비교<br>
+    </p>
+    <p>
+        && : and / || : or
+    </p>
+    <script>
+        let num=200;
+        let strNum="200";
+        let num2=100;
+        let strNum2="300";
+        let strNum3="200";
+        console.log(num==strNum);
+        console.log(num===strNum);
+        let str="가나다";
+        let str2="하라바";
+        //문자열에 대한 대소비교 가능???
+        console.log(str>str2);//사전순으로 크기 비교
+        console.log(str<str2);
+
+        console.log(num>num2&&num==strNum);
+    </script>
+    <h3>복합대입연산자</h3>
+    <p>
+        +=, -=, *=, /=....
+    </p>
+    <table id="target"></table>
+    <button onclick="addTr();">추가</button>
+    <script>
+        let data="";
+        data+="안녕";
+        data+="하이";
+        console.log(data);
+
+        function addTr(){
+            let tr="<tr>";
+                tr+="<td>유병승</td>";
+                tr+="<td>19</td>";
+                tr+="<td>남</td>";
+                tr+="</tr>";
+            
+            document.getElementById("target").innerHTML+=tr;
+        }
+    </script>
+
+    <h3>삼항연산자</h3>
+    <p>
+        조건식?true:false;
+    </p>
+    <script>
+        let height=180.5;
+        let msg=height>180?"키가 크네요":"아쉽네요";
+        console.log(msg);
+    </script>
+
+
+    <h3>간편연산자</h3>
+    <p>
+        &&, ||
+    </p>
+    <script>
+        // msg=height>190&&'호힛';
+        msg=height>170||'호힛';
+        console.log(msg);
+    </script>
+
+    <input type="text" class="msg"><button onclick="addMsg();">추가</button>
+    <div class="result"></div>
+    <script>
+        function addMsg(){
+            //input.msg에 작성된 내용을 div.result에 누적하여 추가하는 기능 구현하기
+        }
+    </script>
+    <table>
+        <tr>
+            <td>구분</td>
+            <td>제목</td>
+            <td>작성자</td>
+        </tr>
+    </table>
+    <div id="tableInput">
+        <input type="text" name="div">
+        <input type="text" name="title">
+        <input type="text" name="writer">
+        <button onclick="addBoard();">추가</button>
+    </div>
+    <script>
+        function addBoard(){
+            //input세개에 작성된 내용으로 tr을 만들어서 위 테이블에 추가하는 기능 구현
+        }
+    </script>
+
+
+</body>
+</html>

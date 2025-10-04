@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>변수활용</title>
+</head>
+<body>
+    <h2>변수선언하기</h2>
+    <p>
+        js동적타입을 사용하기 때문에 변수를 선언할 때 자료형을 선언하지 않음 <br>
+        선언방식 : var 변수명; <br>
+        변수에 데이터가 저장되는 순간 타입이 결정됨.<br>
+        한개의 변수에 여러타입의 데이터를 저장할 수 있다. -> 유연함 <br>        
+    </p>
+    
+    <script>
+        //변수선언
+        var data; //이거 변수 선언한거임, 해당하는 페이지 안에서만 유효
+        //자료형별 리터럴 확인 
+        // 문자열(String) : "" , '' 을 이용
+        // 숫자형(Number) 
+        // 정수 : 숫자 10 20 
+        // 실수 : 180.5 64.4
+        // 진위형(Boolean) : true / false
+        // 객체(Object) : new 객체명() , {key:value,key:value}   -> {} 안에 키 벨류 적혀있으면 객체
+        // 배열(Array) : new Array(), [1,2,3,4] -> 코드 안에 대괄호 써져 있으면 배열 
+        // 함수(function) : function(){}. ()=>{} 람다식이당 ㅠ 
+        // undefined : 
+        console.log(data);  //아무 값이 안들어가있어서 undefined 값이 들어와있음
+        data="돌아온 부천의 풍자"; 
+        console.log(data); //위에서 데이터 넣어서 출력됨
+        data=32;
+        console.log(data);
+        data=102.5
+        console.log(data);
+        data=true;
+        console.log(data);
+    </script>
+    <h2>선언된 변수의 타입 확인하기</h2>
+    <p>
+        변수의 자료형을 확인할 떄는 typeof 예약어를 이용하기<br>
+        typeof 변수명 -> 결과를 문자열로 타입을 반환해줌. <br>
+        문자열: string, 숫자:number , 객체,배열: object , 함수: function, undefind , 진위형: boolean
+    </p>
+    <script>
+        //위에 다른 스크립트에서 선언한 변수 여기서도 유효함
+        console.log(data,typeof data);
+        console.log(typeof data=='boolean'); //비교하고 싶을 때 '' 안에 넣어서 비교해줘야 함
+        data="오늘 점심 뭐먹지";
+        console.log(data,typeof data);
+        data=100;
+        console.log(data,typeof data);
+        data=100.10;
+        console.log(data,typeof data);
+    </script>
+    <h2>객체 타입 저장하기</h2>
+    <script>
+        var data2;
+        data2={name:"유병승",age:19,height:180.5};  // 객체임, {}해줬잖슴, 그럼 이제 data2는 객체임
+        console.log(data2,typeof data2);
+        data2=[];  //이제 data2는 배열된거임 , list형이랑 비슷해서 값 넣으면 무한대로 들어가고, 삭제하면 또 지워진다능
+        console.log(data2);
+        data2=[1,2,3,4,5,6,"과자"];
+        console.log(data2,typeof data2);
+        //함수 저장하기
+        data2=function(){alert("호잇!")};
+        console.log(data2);  //이렇게 출력하면 function나옴
+        data2();  //이렇게 함수 출력 가능(참고로 data2는 함수임, 함수 자체가 하나의 값)
+    </script>
+    <h3>var로 선언된 js변수는 전역변수가 된다 -> window 안에 저장됨</h3>
+    <p>
+        <!-- console.log(window);
+        console.alert();
+        console.prompt; -->
+    </p>
+    <script>
+        console.log(window);
+    </script>
+
+    <h2>javascript변수특징</h2>
+    <p>
+        변수의 영역에 대해 알아보자
+        1. 블록범위를 허용하지 않음 -> {} 내에 선언한 것      // 블록범위를 허용하지 않는게 머지..?
+        -> var 예약어로 변수를 선언했을 때 전역변수 설정
+        단, function내부에 선언된 var로 선언된 변수는 지역변수가 됨. <br>
+        2. var로 선언한 변수는 중복을 허용함
+    </p>
+    
+    <script>
+        //이거 다시.. 
+        if(typeof data2=='function'){
+            var userName="유병승"; //undefind나오는데 왜..
+        }
+        console.log(userName);
+        for(var i=0; i<10; i++){
+            console.log(i);
+        }
+        console.log(i);
+
+        var userName=19;
+        console.log(userName);
+        var fun=function(){alert("함수야!")};
+
+        // fun();
+
+        var fun="함수에 대한 설명";
+        
+        // fun();
+    </script>
+
+    <h2>ES6에서 해결</h2>
+    <p>
+        변수선언시 var가 아닌 새로운 예약어를 추가해줌<br> 
+        1. let : 변수 변경된 값을 저장하는 변수를 선언할 때 사용 -> 일반 변수 저장<br>
+        2. const : 상수를 저장하는 변수 -> 상수는 자바에서 final로 선언한 변수 (변경할 수 없는 변수)<br>
+        * 블록영역으로 반영이 되는 변수 
+        * 중복선언시 에러를 발생시켜줌!
+    </p>
+
+    <script>
+        //script는 중간에 오류 발생하는 문장이 있으면 그 스트립트 전체 실행 안함, 
+        //근데 이 스크립트 끝나고 다음 스크립트가 있으면 그건 읽음
+
+        // let userName;
+        let test;  //var를 안쓰고 let을 쓰면 -> 중복되는 예약어를 체킹해줌 
+        test="유병승";
+        console.log(test);
+        test=19;
+        console.log(test);
+
+        //블록범위를 갖는다 -> var는 전역변수여서 블록을 막 넘어다님 (블록은 for문이나 if문 사이 같은거)
+        if(test==19){
+            let msg="이제 곧 점심!";  //if 안에 let으로 선언한 msg는 if문을 벗어나면 사용할 수 없음
+        } 
+        //console.log(msg); //이거 정의되지 않느다는 오류뜸, 이유는 msg가 if문 안에 선언되어 있어서 
+        
+        for(let j=0; j<10; j++){
+            console.log(j);
+        }
+        // console.log(j)
+
+        //여기 좀 이해 안가는데?? , 블록범위가 뭔지, 
+        
+        //const이용하기
+        const test2="점심먹자! 김밥~"; //const는 상수이기 때문에 선언과 동시에 초기화 해줘야 함 
+        console.log(test2);
+        test2=function(){alert("배고프당~")};
+
+        const myfunction=function(){alert("이제 곧 밥먹네")};
+        myfunction();
+        myfunction="test";
+    
+    </script>
+
+    <h2>변수의 hoisting</h2>
+    <script>
+        console.log(test3);
+        var test3="유병승";        
+    </script>
+
+    <h3>값의 자료형 변환하기</h3>
+    <p>
+        자동형변환, 강제형변환
+    </p>
+    <h4>자동형변환</h4>
+    <script>
+        let num=100;
+        let numStr="100";
+        let num2=200;
+        let numStr2="200원";
+        console.log(typeof num, typeof numStr);
+        console.log(num+numStr);
+        console.log(num-numStr);
+        console.log(num*numStr);
+        console.log(num2-numStr2);  //NaN이 출력됨 -> Not a Number 숫자값이 아닌데 연산 안되는데 계산으로 넣은거야
+        console.log(num2-numStr);
+        console.log(num==numStr); //자동형변환 되닌까 true나옴
+    </script>
+
+    <h4>강제형변환하기</h4>
+    <p>
+        숫자 -> 문자로 : .toString();
+        문자 -> 숫자로 : Number(), parseInt()
+    </p>
+    <script>
+        console.log(num, typeof num);
+        console.log(num.toString(), typeof num.toString()); //문자열로 바꿔줌
+        console.log(""+num,typeof(""+num)); //이렇게 해도 문자열로 바뀜
+
+        console.log(numStr,typeof numStr);
+        console.log(Number(numStr),typeof Number(numStr));
+        console.log(parseInt(numStr),typeof parseInt(numStr));
+
+        console.log(Number(numStr2)); //numStr2은 200원 이기 때문에 int랑 String이 섞여있어서 numStr2를 문자형 형변활 해주는게 불가함
+        console.log(parseInt(numStr2));
+        numStr2="$12.5";
+        console.log(parseInt(numStr2)); //끝자리에 숫자로 변경이 불가능한 문자가 있으면 변경해줌, 그치만
+        // 다른자리에 있으면 변경 안함! -> NaN 이라고 오류 출력
+        // width, height -> 20px , 100%  이런것들을 숫자로 바꿀 수 있음 
+        // -> 예를들어 width값 가져와서 계산 해야하는데 100px이렇게 px붙여져있으면 계산 안되니까 int형으로 바꿔서 계산 가능케함
+
+
+    </script>
+
+    <input type="number" id="su">
+    <input type="number" id="su2">
+    <button onclick="fn_calc();">더하기</button>
+    <image id="img" src="https://static.ebs.co.kr/images/public/lectures/2014/06/19/10/bhpImg/44deb98d-1c50-4073-9bd7-2c2c28d65f9e.jpg" 
+     alt="풍자" style=width="10px" height="10px"></image> 
+    <div id="result"></div>
+    <script>
+        function fn_calc(){
+            // su, su2에 입력한 값을 더하고 결과를 div#result에 출력하기                     
+            const su=document.getElementById("su").value;
+            const su2=document.getElementById("su2").value;
+            console.log(Number(su)+Number(su2));
+            document.getElementById("result").innerText=Number(su)+Number(su2);
+            //.innerText 이거 하는 이유는   <div id="result">여기에 들어가게 해줌</div>
+            // >< 사이에 들어가야 웹페이지 화면에 출력되기 때문
+        }
+
+        function fn_inscrementSize(){
+            const $img=document.getElementsByClassName("img")[0];
+            console.dir($img);
+            const width=console.log(parseInt($img.sytle.width)+10);
+            const height=console.log(parseInt($img.style.height)+10);
+            $img.style.width=width+'px';
+            $img.style.height=height+'px';
+
+            //태그를 가져올꺼면 get을 써야함
+            //중복값을 가져오기 때문에 배열 방식으로 가져옴
+            //queryselect는 한 개의 값만 가져옴, queryselectAll은 다 가져옴
+            //
+
+
+        }
+
+    </script>
+
+    
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

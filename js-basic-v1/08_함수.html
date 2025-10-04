@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>함수활용하기</title>
+</head>
+<body>
+    <h2>함수활용하기</h2>
+
+    <ol>
+        <li>
+            <p>선언적함수: 함수를 선언할때 함수명을 명시하는 것</p>
+            <p>방식: function 함수명([매개변수,매개변수,매개변수,...]){로직 [return 반환값;]}</p>
+            <p>일반적으로 함수를 선언할때 많이 사용함. *동일한 이름(동일한 함수이름)은 덮어쓰기 해버림 -> 맨 밑에껄로 실행</p>
+        </li>
+        <p>
+            익명함수: 함수를 선언할때 함수명을 명시하지 않고 매개변수, 로직, 리턴값만 작성<br>
+                        변수(전역, 지역, 매개변수, 객체속성)에 저장해서 사용.
+        </p>
+        <p>방식: function([매개변수, 매개변수....]){로직 [return 리턴값;]}</p>
+        <p>
+            매개변수로 전달을 많이 함 -> call-back 함수
+            일반함수를 선언할때도 사용 -> 상수(const)로 처리 (상수로 처리 해야 덮어쓰기도 안되고 고유하게 사용할 수 있기 때문에)            
+        </p>
+    </ol>
+
+    <h3>선언적 함수 이용하기</h3>
+    <p>
+        선언적 함수는 선언시 사용한 함수명으로 함수를 호출함.<br>
+        함수호이스팅에 의해 선언된 위치에 상관 없이 호출이 가능하다.<br>
+        동일한 이름에 대한 덮어쓰기함. -> 제일 마지막꺼가 그 함수의 이름이 되는거임
+    </p> 
+    <script>
+        // 선언되기 전에 함수호출하기 -> 가능하다능..
+        basicFunc();
+    </script>
+
+    <script>
+        function basicFunc(){
+            //매개변수 없고 반환영 없는 함수임
+            console.log("오늘은 월요일 즐거운 수업날 신나..!");
+        }
+        //함수 호출하기
+            basicFunc();   //위에서처럼 함수 선언을 해두고, 여기서처럼 함수 호출해서 쓰는거임
+        
+        //매개변수 있는 함수 선언하기 
+        //선언할때 var,let,const 예약어는 생략함
+        function paramfunc(name,age){
+        //function paramfunc(var name, let age){   ->  이렇게 하면 오류남 
+            //if(typeof name=='string' && typeof age=='number'){
+            console.log(name);
+            console.log(age);
+           // }else{
+           //     console.error("매개변수를 잘못 전달하였습니다");
+           //     throw new Error("잘못된 매개변수");
+           // }
+        }
+        paramfunc("유병승",19);
+        paramfunc(19,"유병승");
+
+        //매개변수의 인자값을 적게 또는 많게 전달한 경우 함수호출이 가능할까?  => 가능함
+        //paramfunc(); //-> 매개변수에 undefinded를 대입   //매개변수와 상관 없이 호출해버림 , 매개변수로 전달된 값은 없음 -> undefinde가 출력됨 (들어간 값이 없으면 항상 undefinde 나옴)
+        paramfunc(1,2,3,4,5,6,7,8,9)  // -> 있는 매개변수에 값을 넣고 나머지는 버림!
+
+        //매개변수에 default값을 설정하기
+        function defaultParamfunc(name="아무개",age=10,func=function(){console.log('기본함수')}){   //name="아무개",age=10,func=function(){console.log('기본함수')} 여기에 적어준건 값이 안들어왔을 경우 여기에 있은 디폴트값으로 출력함
+            console.log(name,age);
+            func();
+        }
+        defaultParamfunc("유병승",19,function(){console.log("나야나!")});
+        defaultParamfunc();  //이렇게 매개변수값 안넣고 호출하면 디폴트값 나옴
+        defaultParamfunc("유앙쥬",5);   //매개변수 값 안넣어준 항목에 한해서 디폴트값 출력
+
+        //매개변수 인자를 초과해서 전달했을때 Arguments 객체를 이용해서 초과된 값을 이용할 수 있음.
+        //가변인자를 처리하는 법 -> 매개변수가 없을 때 값 넣으면 어떻게 되는지  =>  배열 방식으로 넣어줌
+        function arguTest(){  // 지금 여기선 매개변수 지정 안했음
+            // 배열 방식의 객체 
+            console.log(arguments);   
+            console.log(arguments[0]);
+            console.log(arguments[1]);
+            console.log(arguments.length); // 배열의 길이도 알 수 있음
+            console.log('argument실행')
+        }
+        arguTest(1,2,3,4,5,6);  //매개변수 없지만 초과되는 값들 이런거 생각 안하고 넣어줌 -> 자동으로 배열 방식으로 넣어줌
+        arguTest("안녕!","점심",100);
+
+
+        //리턴이 있는 함수 선언하기
+        function resturnTest(){
+            return "배고파!";  //문자열을 리턴하는 함수가 됨 
+        }
+        let value=resturnTest();   //반환이 있는 값들을 저장하는 저장소가 필요함 , resturnTest();의 메소드?의 반환값을 저장해주는 저장소 -> let value으로 만들어준거임 
+        console.log(value);
+        value=arguTest();  // 반환형이 없는 메소드의 값을 value안에 넣어주면? 
+        console.log(value);   // 오류는 안남, 근데 아무것도 안들어가니까 undefinded 뜸        
+    </script>
+
+    <h3> 
+        선언적 함수를 중복해서 선언하기 -> 덮어쓰기 되어 마지막 로직이 저장됨
+    </h3>
+    <script>
+        function test(){
+            console.log('첫번째test');
+        }
+        function test(){
+            console.log('두번째test');
+        }
+        test();   // 이렇게 하면 '두번째test' 이거 출력 -> 덮어쓰기 되기 때문에 
+        // const 쓰면 중복 방지 가능! final 같은거임
+    </script>
+
+    <table>
+        <tr>
+            <th>이름</th>
+            <th>나이</th>
+            <th>성별</th>
+        </tr>
+    </table>
+    <button onclick="addTr();">행추가</button>
+    <script>
+        function addTr(){
+            const tr=createTr();
+            docoment.getElementsByTagName("table")[0].innerHTML+=tr;
+        }
+        function createTr(name="아무개",age=30,gender="여"){
+            let tr="<tr>";
+                tr+="<td>"+name+"<td>";
+                tr+="<td>"+age+"<td>";
+                tr+="<td>"+gender+"<td>";
+            return tr;
+        }
+    </script>
+
+    <h3>익명함수 활용하기</h3>
+    <p>
+        변수에 대입해서 이용하는 방식
+        function(){}
+    </p>
+    <script>
+        //basicFuncAnn();  // 함수 선언 전에 선언하는거 -> 불가능 
+        //익명함수활용
+        const basicFuncAnn=function(){  //basicFuncAnn의 자료형이 function 함수형이 된거임
+            console.log("기본익명함수");
+        };
+        basicFuncAnn();
+
+        let annoFunc=function(a,b){  //익명함수 만들어서 대입해서 사용하기
+            console(a,b);
+            console.log(arguments);
+        }
+        //annoFunc(10,20);
+
+   //     annoFunc=function(){
+   //         alert("실행");
+    //    }
+        annoFunc(10,20);
+
+        annoFunc=function(num,num2){
+            return num+num2;
+        };
+
+        let result =annoFunc(10,20);
+        console.log(result);
+
+        //매개변수에 익명 함수대입하기
+        function testAnnoFunc(name,fnTest){  //참고로 fnTest 얘도 변수임
+            if(name=="함수"){
+                fnTest();
+            }
+        }
+
+        testAnnoFunc("함수",function(){console.log('매개변수임');});  //익명함수 안에 변수 넣기        
+
+    </script>
+
+    <h3>익명함수 매개변수로 활용</h3>
+    <p>
+        1. 이벤트핸들러 처리할때 (리스너)
+        2. js가 기본적으로 제공하는 함수들을 이용할때 <br>
+    </p>
+    <button id="eventTarget">이벤트설정</button>
+    <script>
+        //이벤트핸들러 등록하기
+        const $btn=document.getElementById("eventTarget");
+        $btn.addEventListener("click",function(e){ //$btn안에 있는 addEvent어쩌구 할건데 ->  //첫번째에는 클릭을 하면(행동설정),두번째 매겨개변수 실행할 핸들러 적기
+            console.log(e.target);
+        });
+
+        //js가 제공하는 함수에 매개변수로 넣기
+        setInterval(function(){
+            console.log("데이터출력");
+        },1000)
+
+        let strCheckFunc=function(str,ch,checkFunc){
+            let count=0;
+            for(let i=0; i<str.length; i++){
+                if(checkFunc(str.charAt(i),ch)){ //여기는 if문이니까 무조건 true 아니면 false 값이 나와야함  //string값 두개를 받으면서 boolean형을 반환하는(불린형을 받는 이유는 if문이기 때문에 true false로 나오니까)
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        let checkCount=strCheckFunc("banan","a,"
+                            function(s,c){return s==c;}) //{return s==c;} 얘도 동등비교니까 bollean형 반환함 -> 이거는 로직을 보내고 싶을 떄 쓰는 로직
+        console.log(checkCount);
+
+    </script>
+
+    <h3>익명함수를 간단하게 표현할 수 있는 화살표함수</h3>
+     <p>
+        방식<br>
+        1. ([매개변수 있으면 매개변수,매개변수있으면 매개변수])=>{로직[return 값;]}
+        2. 로직 없이 반환형만 있는 경우 
+            ([매개변수,매개변수,...])=>반환값 
+            * 매개변수 한개고 반환형 로직 없이 반환값이 있다면 아래와 같이 간단히 씀
+            매개변수=>반환값
+            * 매개변수 한개고 반환형 로직만 있다면, 
+            매개변수=>{}
+     </p>
+     <button id="arrowThis">this테스트</button>
+
+     <script>
+        let testArrow=()=>{
+            //console.log(argument);
+            console.log("화살표함수")};  //매개변수 없고 반환형도 없는 로직 //testArrow는 함수가 되는 거임
+            
+        testArrow();
+
+        // 1. 화살표 함수 내에서는 arguments 객체가 없다.
+        testArrow=(...param)=>{  ///...param 이렇게 하면 배열이 몇개가 들어오던 
+            console.log(param);
+        }
+        testArrow(1,2,3,4,5);
+        testArrow();
+
+        // 2. 함수 내부에서 this 예약어를 사용하면 이용객체로 바인딩처리할 수 있는데 화살표함수는 불가능 (this는 나 자신을 가르키는 말)
+        // 화살표함수 내부에서는 this가 window객체임.
+        // this 가 무조건 window 객체임
+        //document.getElementById('arrowThis').addEventListener("click",function(e){ //여기서 this값은 자기자신인 .getElementById('arrowThis') 
+        //    console.log("function함수",this);
+        //});
+
+        document.getElementById('arrowThis').addEventListener("click",(e)=>{  //얘는 this값이 window 나옴 //화살표 함수를 쓰면 뭘 썼던 간에 window객체가 나옴
+            console.log("화살표함수",this);
+        });
+
+        //setInterval(function(){
+        //    console.log('인터발',this);
+        //},1000);
+     </script>
+
+     <h3>함수를 반환하는 함수 활용하기</h3>
+     <script>
+        const resturnFunc2=()=>{
+            console.log('returnFunc2실행');
+            const innerFunc=(msg)=>console.log(mag); //innerFunc는 console.log(mag)임 //msg받아서 msg반환
+            return innerFunc; //innerFunc 반환할건데
+        }
+        const return3=resturnFunc2();
+        return3("우와 반환함수다!!");
+        resturnFunc2()("우와 이렇게도???");
+     </script>
+
+    <h3>closour를 이용하기</h3>
+    <!-- 내가 지금 쓰고 있는 함수를 이용해서만 사용 가능 -->
+    <p>
+        함수내부에서 선언된 변수(지역, 매개변수)를 삭제하지 않고 활용하게 해주는 기술 
+        <!-- 원래는 함수가 생성되고 실행되고 나면 그 함수의 생명주기가 끝나는데 이거는 계속 유효함
+        이렇게 해주는 이유는 , 반환한 함수에서 사용하기 때문에~, 만약 이 함수가 없어지면 빈 값이라 not 디파인트
+        -->
+    </p>
+
+    <script>
+        const closourTest=(name)=>{
+            const f=(mag)=>{
+                console.log(name+" "+msg);
+            }
+            return f; //f 반환되면 이 함수가 반환됨
+        };
+     //   const closureResult=closureTest("유병승"); //얘는 name에 들어간거
+     //   closureResult("하~ 힘들다 수업은 듣고 있겠지..."); // closureResult()이거는 f임 -> msg에 들어간거임
+     //   closureResult("우왕 하이볼 다섯잔 마시고 싶당~! 먹고 안양천에 누워있고싶다 ㅎㅎ"); 
+    </script>
+
+    <h2>클릭한 횟수를 확인하는 로직</h2>
+     <h3 id="target"></h3>
+    <button onclick="clickCheck();">클릭하기</button>
+    <!-- 조건: 5번만 클릭이 가능함. 5번 이상 클릭을 하면 '클릭은 5번까지만 가능합니다' -->
+    <script>
+        let count=1;
+        const clickCheck=clickCheck1(count);
+        function clickCheck1(){
+            let count=1;
+            return (e)=>{
+                const $countContainer=document.getElementById("target");
+                if(count<=5){
+                    $countContainer.innerHTML=count++;
+                }
+            }
+         }
+    </script>
+
+    <fieldset>
+        <legend>첨부파일<span style="color:red">*첨부파일은 5개까지 가능합니다.</span></legend>
+        <button onclick="addFile();">추가</button>
+        <div id="fileContainer">
+            <input type="file" name="upfile">
+        </div>
+    </fieldset>
+
+    <script>
+        // (function(){
+        //     alert("자동실행");
+        // })();            
+
+        const addFile=(function(limit){
+            let count=1;
+            return (e)=>{  //여기 (e)에서 괄호 생략 가능, 근데 두개면 (e,m) 이러헥 괄호로 묶어줘야함
+                if(count++<limit){
+                    const $container=document.querySelector("#fileContainer");
+                    $container.innerHTML="<input type=file name=upfile>";
+                }else{
+                    alert("업로드는 5개만 가능합니다");
+                }
+            }
+        })(10);   //얘가 자동실행하는거 (); -> ();이 앞에 있는 구분을 실행하는 구문 , 일회용으로 실행할때 이렇게 
+        //여기에 10해주면 리미트를 10으로 정해줄 수 있음 (매개변수로 10을 넣어줌)
+        //함수가 값이라고 생각 
+
+
+    //     const addFile=addFileTemt();
+    //     function addFile(){
+    //         let count1=1;
+    //         return function(e){
+    //         if(count++<5){
+    //             const $container=document.querySelector("#fileContainer");
+    //             $container.innerHTML="<input type=file name=upfile>";
+    //         }else{
+    //             alert("업로드는 5개만 가능합니다");
+    //         }
+    //     }
+    // }
+    </script>
+
+
+
+
+
+</body>
+</html>

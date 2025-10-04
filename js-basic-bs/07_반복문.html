@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>반복문활용하기</title>
+</head>
+<body>
+    <h2>반복문 활용하기</h2>
+    <p>
+        기본 for문, 기본 while, do~while, for in -> 객체순환할때 사용, for of문 -> (배열) 활용
+    </p>
+    <h3>기본반복문</h3>
+    <p>
+        for(let i=0;i<길이;i++){ }<br>
+        while(조건식){}
+    </p>
+    <script>
+        //기본for문
+        for(let i=0;i<10;i++){
+            console.log(i);
+        }
+        //기본 while
+        let num=10
+        while(num>0){
+            console.log(num--);
+        }
+    </script>
+    <h3>반복문으로 Element(태그)에 접근하기</h3>
+    <div id="hcontainer">
+        <h2>h2 1</h2>
+        <h2>h2 2</h2>
+        <h2>h2 3</h2>
+        <h2>h2 4</h2>
+        <h2>h2 5</h2>
+        <h2>h2 3</h2>
+
+        <button onclick="changeH();">변경하기</button>
+    </div>
+    <script>
+        function changeH(){
+            const h2s=document.querySelectorAll("#hcontainer>h2");
+            console.log(h2s);
+            for(let i=0;i<h2s.length;i++){
+                if(i%2==0)
+                    h2s[i].style.backgroundColor="magenta";
+                else
+                    h2s[i].style.backgroundColor="lime";
+            }
+        }
+    </script> 
+    <h2>check된 값 확인하여 출력하기</h2>   
+    <div id="checkTest">
+        <button onclick="checkValue();">체크확인</button>
+        <button onclick="checkAll()">전체선택</button>
+        <input type="checkbox" name="lang" value="html">html
+        <input type="checkbox" name="lang" value="css">css
+        <input type="checkbox" name="lang" value="javascript">javascript
+        <input type="checkbox" name="lang" value="jquery">jquery
+        <input type="checkbox" name="lang" value="servlet/jsp">servlet/jsp
+        <div id="checkResult"></div>
+    </div>
+    <script>
+        function checkAll(){
+            const $check=document.querySelectorAll("input[name='lang']");
+            for(let i=0;i<$check.length;i++){
+                $check[i].checked=true;
+            }
+
+        }
+        function checkValue(){
+            //사용자가 체크한 value값을 div#checkResult에 출력하기
+            const $checkes=document.getElementsByName("lang");
+            //const $checkes=document.querySelectorAll("input[name='lang']:checked");
+            console.log($checkes);
+            let result="";
+            // for(let i=0;i<$checkes.length;i++){
+            //    // console.log($checkes[i].checked);
+            //     //if($checkes[i].checked){
+            //         //console.log($checkes[i].value);
+            //         result+=$checkes[i].value;
+            //     //}
+            // }
+            $checkes.forEach(e=>{
+                if(e.checked)
+                    result+=e.value;
+            });
+            document.getElementById("checkResult").innerHTML=result;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>함수활용하기</title>
+</head>
+<body>
+    <h2>
+        함수활용하기
+    </h2>
+    <ol>
+        <li>
+            <p>선언적함수 : 함수를 선언할때 함수명을 명시하는것</p>
+            <p>방식 : function 함수명([매개변수,매개변수,매개변수....]){ 로직 [return 반환값;]}</p>
+            <p>일반적으로 함수를 선언할때 많이 사용함. * 동일한 이름은 덮어쓰기함.</p>
+        </li>
+        <li>
+            <p>익명함수 : 함수를 선언할때 함수명을 명시하지않고 매개변수,로직,리턴값만 작성<br>
+                변수(전역, 지역, 매개변수, 객체속성)에 저장해서 사용
+            </p>
+            <p>방식 : function([매개변수,매개변수....]){로직 [return 리턴값;]}</p>
+            <p>
+                매개변수로 전달을 많이 함 -> call-back함수
+                일반함수를 선언할때도 사용 -> 상수(const)로 처리
+            </p>
+        </li>
+    </ol>
+
+    <h3>선언적 함수 이용하기</h3>
+    <p>
+        선언적 함수는 선언시 사용한 함수명으로 함수를 호출함.<br>
+        함수호이스팅에 의해 선언된 위치에 상관없이 호출이 가능하다.<br>
+        동일한 이름으로 함수를 선언하면 덮어쓰기함.
+    </p>
+    <script>
+        //선언되기 전에 함수호출하기
+        basicFunc();
+
+
+
+
+
+        function basicFunc(){
+            console.log("오늘은 월요일 즐거운 수업날 씌나~~");
+        }
+        //함수 호출하기
+        basicFunc();    
+
+        //매개변수있는 함수 선언하기
+        //선언할때 var,let,const예약어는 생략함.
+        function paramfunc(name,age,func){
+        // function paramfunc(var name,let age){
+            // if(typeof name=='string' && typeof age=='number'){
+                console.log(name);
+                console.log(age);
+                //func();
+            // }else{
+            //     console.error('매개변수를 잘못 전달하였습니다');
+            //     //throw new Error("잘못된 매개변수");
+            // }
+        }
+        paramfunc("유병승",19,"test");
+        paramfunc(180.5,"유병승",20);
+        //매개변수의 인자값을 적게, 많게 전달한 경우 함수호출인 가능할까? 가능
+        paramfunc(); //-> 매개변수에 undefined를 대입
+        paramfunc(1,2,3,4,5,6,7,8,9); // -> 있는 매개변수에 값을 넣고 나머지는 버림!
+
+        //매개변수에 default값을 설정하기
+        function defaultParamfunc(name="아무개",age=10,func=function(){console.log('기본함수')}){
+            console.log(name,age);
+            func();
+        }
+
+        defaultParamfunc("유병승",19,function(){console.log("나야나!!")});
+        defaultParamfunc();
+        defaultParamfunc("홍길동",44);
+
+        //매개변수에 인자를 초과해서 전달했을때 Arguments객체를 이용해서 초과된값을 이용할 수 있음.
+        function arguTest(){
+            //배열방식의 객체
+            console.log(arguments);
+            console.log(arguments[0]);
+            console.log(arguments[1]);
+            console.log(arguments.length);
+            console.log('argutest실행');
+        }        
+        arguTest(1,2,3,4,5,6);
+        arguTest("안녕","점심",100);
+
+        //리턴이 있는 함수선언하기
+        function returnTest(){
+            // return "배고파!";
+            return 19;
+        }
+        let value=returnTest();
+        console.log(value);
+        
+        value=arguTest();
+        console.log(value);
+    </script>
+
+
+    <h3>
+        선언적함수를 중복해서 선언하기 -> 덮어쓰기 되어 마지막 로직이 저장됨.
+    </h3>
+    <script>
+        test();
+        function test(){
+            console.log('첫번째 test');
+        }
+        test();
+        function test(){
+            console.log('두번째 test');
+        }
+        test();
+    </script>
+    <table>
+        <tr>
+            <th>이름</th>
+            <th>나이</th>
+            <th>성별</th>
+        </tr>
+    </table>
+    <button onclick="addTr();">행추가</button>
+    <script>
+
+        function addTr(){
+            const tr=createTr();
+            document.getElementsByTagName("table")[0].innerHTML+=tr;
+        }
+
+        function createTr(name="아무개",age=30,gender="여"){
+            let tr="<tr>";
+                tr+="<td>"+name+"<td>";
+                tr+="<td>"+age+"<td>";
+                tr+="<td>"+gender+"<td>";
+            return tr;
+        }
+    </script>
+    <h3>익명함수 활용하기</h3>
+    <p>
+        변수에 대입해서 이용하는 방식
+        function(){}
+    </p>
+    <script>
+       // basicFuncAnn();
+        //익명함수활용
+        const basicFuncAnn=function(){
+            console.log("기본익명함수");
+        };
+        basicFuncAnn();
+
+        let annoFunc=function(a,b){
+            console.log(a,b);
+            console.log(arguments);
+        }
+        annoFunc(10,20);
+
+
+        annoFunc=function(){
+            alert("실행");
+        }
+        //annoFunc(10,20);
+
+        annoFunc=function(num,num2){
+            return num+num2;
+        };
+
+        let result=annoFunc(10,20);
+        console.log(result);
+
+
+        //매개변수에 익명함수대입하기
+        function testAnnoFunc(name, fnTest){
+            if(name=="함수"){
+                fnTest();
+            }
+        }
+
+        testAnnoFunc("함수",function(){console.log('매개변수임');});
+    </script>
+
+    <h3>익명함수 매개변수로 활용</h3>
+    <p>
+        1. 이벤트핸들러 처리할때 <br>
+        2. js가 기본적으로 제공하는 함수들을 이용할때 <br>
+    </p>
+    <button id="eventTarget">이벤스설정</button>
+    <script>
+        //이벤트핸들러 등록하기
+        const $btn=document.getElementById("eventTarget");
+        $btn.addEventListener("click",function(e){
+            console.log(e.target);
+        });
+        //js가 제공하는 함수에 매개변수로 넣기
+        setInterval(function(){
+            console.log("데이터출력");
+        },1000);
+
+
+        let strCheckFunc=function(str,ch,checkFunc){
+            let count=0;
+            for(let i=0;i<str.length;i++){
+                if(checkFunc(str.charAt(i),ch)){
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        let checkCount=strCheckFunc("Banana","a",
+                            function(s,c){return s<c;});
+        console.log(checkCount);
+    </script>
+
+    <h3>익명함수를 간단하게 표현할 수 있는 화살표함수</h3>
+    <p>
+        방식<br>
+        1. ([매개변수,매개변수])=>{ 로직 [return 값;]}
+        2. 로직없이 반환형만 있는 경우 
+            ([매개변수,매개변수...])=>반환값
+         * 매개변수 한개고 로직없이 반환값이 있다면
+            매개변수=>반환값
+         * 매개변수 한개고 로직만 있다면
+            매개변수=>{}
+    </p>
+    <button id="arrowThis">this테스트</button>
+    <script>
+        let testArrow=()=>{
+            //console.log(arguments);
+            console.log("화살표함수");
+        };
+        testArrow();
+
+        //1. 화살표함수내에서는 arguments객체가 없다.
+        testArrow=(...param)=>{
+            console.log(param);
+        }
+        testArrow(1,2,3,4,5);
+        testArrow();
+
+        //2. 함수내부에서 this예약어를 사용하면 이용객체로 바인딩처리할 수 있는데 화살표함수는 불가능
+        //   화살표함수내부에서는 this가 window객체임.
+        // document.getElementById('arrowThis').addEventListener("click",function(e){
+        //     console.log("function함수",this);
+        // });
+        document.getElementById('arrowThis').addEventListener("click",(e)=>{
+            console.log("화살표함수",this);
+        });
+
+
+        // setInterval(function(){
+        //     console.log('인터발',this);
+        // },1000);
+
+    </script>
+
+    <h3>함수를 반환하는 함수 활용하기</h3>
+    <script>
+        const returnFunc2=()=>{
+            console.log('returnFunc2실행');
+            const innerFunc=(msg)=>console.log(msg);
+            return innerFunc;
+        }
+       const return3=returnFunc2();
+       return3("우와 반환함수닷!!");
+       returnFunc2()("우와 이렇게도???");
+    </script>
+
+    <h3>closure를 이용하기</h3>
+    <p>
+        함수내부에서 선언된 변수(지역, 매개변수)를 삭제하지 않고 활용하게 해주는 기술
+        반환한 함수에서 사용하기 때문에!
+    </p>
+    <script>
+        const closureTest=(name)=>{
+            const f=(msg)=>{
+                console.log(name+" "+msg);
+            }
+            return f;
+        };
+        const closureResult=closureTest("유병승");
+        closureResult("하~ 힘들다~! 왜이럴까?? 수업은 듣고있겠지?!~?!@");
+        closureResult("우와 진짜 신기하다 대단해!!");
+    </script>
+
+    <h2>클릭한 횟수를 확인하는 로직</h2>
+    <h3 id="target"></h3>
+    <button onclick="clickCheck(event);">클릭하기</button>
+    //onclick=function(event){
+        clickcheck(event);
+    }
+    <!-- 5번만 클릭이 가능함. 5번이상 클릭하면 클릭은 5번까지만 가능 합니다. -->
+    <script>
+        // addEventListener("click",function(event){
+        //     clickCheck(event);
+        // })
+        // let count=1;
+        const clickCheck=clickCheck1(3);
+
+        function clickCheck1(limit){
+            let count=1;
+            return (e)=>{
+                console.log(e);
+                const $countContainer=document.getElementById("target");
+                if(count<=limit){
+                    $countContainer.innerHTML=count++;
+                }
+            }
+        }
+    </script>
+    <fieldset>
+        <legend>첨부파일<span style="color:red">* 첨부파일은 5개까지 가능합니다.</span></legend>
+        <button onclick="addFile();">추가</button>
+        <div id="fileContainer">
+            <input type="file" name="upfile">
+        </div>
+    </fieldset>
+
+    <script>
+        // (function(){
+        //     alert("자동실행");
+        // })();
+        const addFile=(function(limit){
+            let count=1;
+            return (e)=>{
+                if(count++<limit){
+                    const $container=document.querySelector("#fileContainer");
+                    $container.innerHTML+="<input type=file name=upfile>";
+                }else{
+                    alert("업로드는 5개만 가능합니다.");
+                }
+            }
+        })(10);
+        // addFileTemp();
+        // function addFileTemp(){
+        //     let count=1;
+        //     return function(e){
+        //         if(count++<5){
+        //             const $container=document.querySelector("#fileContainer");
+        //             $container.innerHTML+="<input type=file name=upfile>";
+        //         }else{
+        //             alert("업로드는 5개만 가능합니다");
+        //         }
+        //     }
+        // }
+    </script>
+
+
+</body>
+</html>

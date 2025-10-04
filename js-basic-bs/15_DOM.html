@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+    <h2>js를 이용해서 태그 다루기</h2>
+    <p>
+        DOM(Document Object Model) -> 태그를 객체화해서 속성을 이용하여 태그를 수정, 
+        함수를 이용해서 생성하는 방법을 제공
+        Element객체를 사용, Document
+    </p>
+    <h3>js를 이용해서 태그를 생성하기</h3>
+    <p>
+        태그를 동적으로 생성할때는 document객체가 제공하는 createElement()메소드를 이용함<br>
+        createElement("태그명")함수의 매개변수에 태그명을 전달한다.<br>
+        생성된 Element에 필요한 내용을 속성에 대입해준다. -> setAttribute("속성명","속성값")함수를 이용<br>
+        생성된 Element를 화면에 출력하려면 화면에 출력된태그에 연결해줘야 한다. 
+        -> 현재출력된 태그.appendChild(생성한 태그);<br>
+    </p>
+    <button onclick="addElement();">태그추가하기</button>
+    <button onclick="addElement2();">텍스트노드가 없는 태그</button>
+    <!--1. 태그(p,h1,h2,h3,h4,span)와 문자를 입력 받고 그 값으로 생성 후 div#container추가하기 -->
+    <!--2. 이미지의 경로를 입력받고 100/100크기의 이미지 생성하기 div#container추가-->
+
+    <div id="container">
+        안녕하하호호
+    </div>
+
+    <select name="" id="tagName">
+        <option value="p">p</option>
+        <option value="h1">h1</option>
+        <option value="h2">h2</option>
+        <option value="h3">h3</option>
+        <option value="h4">h4</option>
+        <option value="span">span</option>
+    </select>
+    <input type="text" id="content">
+    <button onclick="createMyTag();">태그생성하기</button>
+    <br>
+    <input type="text" id="imgSrc"><button onclick="myImage();">이미지생성</button>
+
+    <script>
+        const myImage=()=>{
+            const inputSrc=document.querySelector("#imgSrc").value;
+            if(inputSrc.trim().length>0){
+                const newImg=document.createElement("img");
+                // newImg.setAttribute("src",inputSrc);
+                // newImg.setAttribute("alt","사용자 이미지");
+                // newImg.setAttribute("width",100);
+                // newImg.setAttribute("height",100);
+                newImg.src=inputSrc;
+                newImg.alt="사용자이미지";
+                newImg.width=200;
+                newImg.height=200;
+                document.querySelector("#container").appendChild(newImg);
+            }else{
+                alert("이미지경로를 입력하세요");
+                document.querySelector("#imgSrc").focus();
+            }
+        }
+        const createMyTag=()=>{
+            const t=document.querySelector("#tagName").value;
+            const c=document.querySelector("#content").value;
+            const newTag=document.createElement(t);
+            const newText=document.createTextNode(c);
+            newTag.appendChild(newText);
+            document.querySelector("#container").appendChild(newTag);
+        }
+        const addElement2=()=>{
+            // img src="" alt="" width="" height=""
+            //https://mblogthumb-phinf.pstatic.net/MjAxNzA4MDNfMTIy/MDAxNTAxNzQyNTgwMjAz.97TanVq-HUDZpB5T6t80r_MXglPcFFHIdAweLt0Ih-Qg.ne89PhctHcKKGXRfIlOIeenvgfO1ny9Fox1QmYudHwkg.PNG.allthat_art/333.png?type=w800
+            const img=document.createElement("img");
+            img.setAttribute("src","https://mblogthumb-phinf.pstatic.net/MjAxNzA4MDNfMTIy/MDAxNTAxNzQyNTgwMjAz.97TanVq-HUDZpB5T6t80r_MXglPcFFHIdAweLt0Ih-Qg.ne89PhctHcKKGXRfIlOIeenvgfO1ny9Fox1QmYudHwkg.PNG.allthat_art/333.png?type=w800");
+            img.setAttribute("alt","페페우울");
+            img.setAttribute("width","200");
+            img.setAttribute("height","200");
+
+            document.querySelector("#container").appendChild(img);            
+
+        }
+        const addElement=()=>{
+            const newel=document.createElement("h2");
+            console.dir(newel);
+            //원하는속성 대입
+            newel.innerText="우와 내가 처음으로 만든 태그야!!";
+            //TextNode를 생성 후 ElementNode의 자식으로 설정
+            const text=document.createTextNode("우와 내가 처음으로 만든 태그야!");
+            newel.appendChild(text);
+            console.log(newel);
+
+            //추가속성설정하기
+            newel.setAttribute("id","wow");
+            newel.setAttribute("class","font color");
+
+            document.getElementById("container").appendChild(newel);
+        }
+    </script>
+
+
+    <h3>구조가 있는 태그 생성하기</h3>
+    <p>
+        table, 리스트(ul, ol, dl), div안에 div넣기
+    </p>
+    <div id="container2"></div>
+    <button onclick="createList();">리스트 생성</button>
+    <script>
+        const createList=()=>{
+            //html,css,javascript,jquery
+            //const data=['html','css','javascript','jquery'];
+            //const $ul=document.createElement("ul");
+            //for(let i=0;i<4;i++){
+            // data.forEach(v=>{
+            //     const $li=document.createElement("li");
+            //     const content=document.createTextNode(v);
+            //     $li.appendChild(content);
+            //     $ul.appendChild($li);
+            // });
+            const d=['html','css','javascript','jquery'].map(v=>{
+                const $li=document.createElement("li");
+                const content=document.createTextNode(v);
+                $li.appendChild(content);
+                return $li;
+            }).reduce((ori,val)=>{ori.appendChild(val); return ori;},document.createElement("ul"));
+            console.log(d);
+           // }
+            document.querySelector("#container2").appendChild(d);
+        }
+    </script>
+
+    <h3>테이블생성하기</h3>
+    <div id="container3"></div>
+    <button onclick="createTable();">3*3테이블 만들기</button>
+    <!-- 
+        행,열을 입력받고 그 행,열대로 테이블생성하기
+        숫자넣기
+    --><br>
+    <input type="text" id="row">
+    <input type="text" id="column">
+    <button onclick="customTable();">테이블생성</button>
+    <script>
+        const customTable=()=>{
+            const row=document.querySelector("#row").value;
+            const column=document.querySelector("#column").value;
+            const $table=document.createElement("table");
+            for(let i=0;i<row;i++){
+                const $tr=document.createElement("tr");
+                for(let j=0;j<column;j++){
+                    const $td=document.createElement("td");
+                    // const content=document.createTextNode()
+                    $td.innerText=j;
+                    $tr.appendChild($td);
+                }
+                $table.appendChild($tr);
+            }
+            document.querySelector("#container3").appendChild($table);
+        }
+        const createTable=()=>{
+            document.querySelector("#container3").innerHTML="";
+            const $table=document.createElement("table");
+            for(let i=0;i<3;i++){
+                const $tr=document.createElement("tr");
+                for(let j=0;j<3;j++){
+                    const $td=document.createElement("td");
+                    const text=document.createTextNode(j);
+                    $td.appendChild(text);
+
+                    $tr.appendChild($td);
+                }
+                $table.appendChild($tr);
+            }
+            document.querySelector("#container3").appendChild($table);
+        }
+    </script>
+
+    <!-- //객체배열데이터로 테이블 생성하기 -->
+    <script src="js/mymember.js"></script>
+    <script>
+        const members=[
+            new Member("admin","1234","관리자",57,"admin@admin",'여',["관리","청소"]),
+            new Member("user01","1111","유저1",20,"user01@user01",'남',["서핑","산책"]),
+            new Member("user02","2222","유저2",22,"user02@user02",'여',["독서","코딩"]),
+            new Member("user03","3333","유저3",23,"user03@user03",'남',["축구","코딩"]),
+            new Member("user04","4444","유저4",24,"user04@user04",'여',["먹방","산책"])
+        ];
+    </script>
+    <button onclick="printMember2();">전체 회원출력하기</button>
+    <div id="members"></div>
+
+    <script>
+        const printMember2=()=>{
+            const $table=document.createElement("table");
+            // const header="<tr><th>아이디</th><th>패스워드</th><th>이름</th>"+
+            //                 "<th>나이</th><th>이메일</th><th>성별</th><th>취미</th><tr>";
+            const $header=makeHeader(["아이디","패스워드","이름","나이","이메일","성별","취미"]);
+            $table.appendChild($header);
+            for(let m of members){
+                const $tr=document.createElement("tr");
+                for( let key in m){
+                    // console.log(key);
+                    const $td=document.createElement("td");
+                    $td.innerText=m[key];
+                    $tr.appendChild($td);
+                }
+                // const $userId=document.createElement("td");
+                // $userId.innerText=m["userId"];
+                // $tr.appendChild($userId);
+                // const $password=document.createElement("td");
+                // $password.innerText=m["password"];
+                // $tr.appendChild($password);
+                // const $userName=document.createElement("td");
+                // $userName.innerText=m["userName"];
+                // $tr.appendChild($userName);
+                // const $age=document.createElement("td");
+                // $age.innerText=m["age"];
+                // $tr.appendChild($age);
+                // const $email=document.createElement("td");
+                // $email.innerText=m["email"];
+                // $tr.appendChild($email);
+                // const $gender=document.createElement("td");
+                // $gender.innerText=m["gender"];
+                // $tr.appendChild($gender);
+                // const $hobby=document.createElement("td");
+                // $hobby.innerText=m["hobby"];
+                // $tr.appendChild($hobby);
+
+                $table.appendChild($tr);                
+            }
+
+            document.querySelector("#members").appendChild($table);
+        }
+        const makeHeader=(headerData=[])=>{
+            const $tr=document.createElement("tr");
+            for(let v of headerData){
+                const $th=document.createElement("th");
+                $th.innerText=v;
+                $tr.appendChild($th);
+            }
+            return $tr;
+            // return headerData.reduce((ori,next)=>{
+            //     const $th=document.createElement("th");
+            //     $th.innerText=next;
+            //     ori.appendChild($th);
+            //     return ori;
+            // },document.createElement("tr"));
+        }
+    </script>
+
+    <h3>생성된 태그를 원하는 위치에 넣기</h3>
+    <p>
+        insertAdjacentElement("위치설정",element);<br>
+        beforebegin : 지정한 태그의 앞(위)에 배치하는것 * 같은레벨에서<br>
+        afterend : 저정한 태그의 뒤(아래)에 배치하는것 * 같은레벨에서<br>
+        beforeend : 지정한 태그의 맨밑 자식으로 배치하는 것 == appendChild() <br>
+        afterbegin : 지정한 태그의 맨위 자식으로 배치하는 것 <br>
+    </p>
+    <div id="target">
+        <h1 style="color:magenta;background-color:lime">기준태그</h1>
+    </div>
+    <br>
+    <button onclick="beforebeginTest();">beforebegin</button>
+    <button onclick="afterendTest();">afterend</button>
+    <button onclick="beforeendTest();">beforeend</button>
+    <button onclick="afterbeginTest();">afterbegin</button>
+    <script>
+        let count=0;
+        const beforebeginTest=()=>{
+            const $h3=document.createElement("h3");
+            $h3.innerText="새로 추가한 내용 "+(count++);
+            const $container=document.querySelector("#target");
+            $container.insertAdjacentElement("beforebegin",$h3);
+        }
+        const afterendTest=()=>{
+            const $h3=document.createElement("h3");
+            $h3.innerText="afterEndTest "+(count++);
+            const $container=document.querySelector("#target");
+            $container.insertAdjacentElement("afterend",$h3);
+        }
+        const beforeendTest=()=>{
+            const $h3=document.createElement("h3");
+            $h3.innerText="beforeend "+(count++);
+            const $container=document.querySelector("#target");
+            $container.insertAdjacentElement("beforeend",$h3);
+        }
+        const afterbeginTest=()=>{
+            const $h3=document.createElement("h3");
+            $h3.innerText="afterbegin "+(count++);
+            const $container=document.querySelector("#target");
+            $container.insertAdjacentElement("afterbegin",$h3);
+        }
+    </script>
+    <style>
+        div#target{
+            width:400px;
+            height:300px;
+            border:2px solid red;
+        }
+    </style>
+
+    <h2>태그 이동시키기</h2>
+    <p>
+        페이지에 출력된 태그를 다른 위치로 이동시키기<br>
+        insertAdjacentElement()함수, appendChild()함수를 이용<br>
+        매개변수의 값을 출력되어있는 태그를 설정하면 이동<br>
+    </p>
+    <div id="moveTest">
+        <h1>h1태그</h1>
+        <p>p태그</p>
+        <ul>
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+            <li>4</li>
+            <li>5</li>
+        </ul>
+    </div>
+    <button onclick="moveTest();">이동시키기</button>
+    <button onclick="moveTest2();">li순서변경하기</button>
+    <script>
+        const moveTest=()=>{
+            const $h1=document.querySelector("div#moveTest>*:first-child");
+            const $container=document.querySelector("div#moveTest");
+            $container.appendChild($h1);   
+        }
+        const moveTest2=()=>{
+            const $lastLi=document.querySelector("#moveTest>ul>li:last-child");
+            const $ul=document.querySelector("#moveTest>ul");
+            $ul.insertAdjacentElement("afterbegin",$lastLi);
+        }
+    </script>    
+
+    <div id="imgcontainer">
+        <img src="https://jmagazine.joins.com/_data2/photo/2022/08/990874659_M2LfNeRF_3.jpg" 
+        alt="" width="100" height="100">
+        <img src="https://i.namu.wiki/i/dpuwDyHrpzLEZw7uDaIfJZfu-H6F1rWRmnfWz_x1o6qUMiEXbb1pborbLqQRu7GGJdg21TfRZfDfEcsGxnnY8g.webp" 
+        alt="" width="100" height="100">
+        <img src="data:image/jpeg;base64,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" 
+        alt="" width="100" height="100">
+    </div>
+    <script>
+        setInterval(()=>{
+            const $img=document.querySelector("#imgcontainer>img:first-child");
+            const $container=document.querySelector("#imgcontainer");
+            $container.appendChild($img);
+        },500);
+    </script>
+
+
+    <style>
+        #imgcontainer{
+            width: 100px;
+            height: 100px;
+            overflow: hidden;
+            border-radius: 100px;
+            /* position: relative;
+            top:500px;
+            left:500px; */
+        }
+    </style>
+    
+    <h3>태그를 삭제</h3>
+    <p>
+        태그를 삭제하기<br>
+        1. 자기자신을 삭제하기 : element.remove(); <br>
+        2. 자식태그 삭제하기 : 부모element.removeChild(자식element);<Br>
+    </p>
+    <div id="removeContainer">
+        <p>1</p>
+        <p>2</p>
+        <p>3</p>
+        <p>4</p>
+        <p>5</p>
+    </div>
+    <button onclick="selfRemove();">자기자신을 삭제하기</button>
+    <button onclick="childRemove();">자식을 삭제하기</button>
+    <script>
+        const selfRemove=()=>{
+            const $first=document.querySelector("#removeContainer>p:first-child");
+            // console.log($first);
+            if($first!=null) $first.remove();
+        }
+        const childRemove=()=>{
+            const $parent=document.querySelector("#removeContainer");
+            const $child=document.querySelector("#removeContainer>p:last-child");
+            const children=[...$parent.children];
+            console.log(children);
+            for(let child of children){
+                $parent.removeChild(child);
+            }
+            // for(let i=0;i<$parent.children.length;i++){
+            //     console.log(i);
+            //     $parent.removeChild(children[i]);
+            // }
+           // $parent.removeChild($child);
+        }    
+    </script>
+    <!-- 
+        1. 추가버튼을 누르면 input태그가 추가, 삭제버튼을 누르면 input태그 마지막이 삭제
+        2. 추가는 5개까지만 가능하게, 삭제는 1개가 있으면 불가능하게 설정
+    -->
+    <fieldset>
+        <legend>첨부파일</legend>
+        <div>
+            <button onclick="addFile();">추가</button>
+            <button onclick="delFile();">삭제</button>
+        </div>
+        <div>
+            <input type="file" name="upfile">
+        </div>
+    </fieldset>
+    <script>
+        const addFile=()=>{
+            const $container=document.querySelector("fieldset>div:last-child");
+            const $inputs=document.querySelectorAll("fieldset>div:last-child>input");
+            if($inputs.length<5){
+                const $input=document.createElement("input");
+                $input.setAttribute("type","file");
+                $input.setAttribute("name","upfile");
+                $container.appendChild($input);
+            }else{
+                alert("첨부파일은 5개까지만 가능합니다.");
+            }
+        }
+        const delFile=()=>{
+            const $inputs=document.querySelectorAll("fieldset>div:last-child>input");
+            const $input=document.querySelector("fieldset>div:last-child>input:last-child");
+           if($inputs.length>1) $input.remove();
+           else alert("더이상 삭제할 수 없습니다");
+        }
+    </script>
+
+
+
+
+
+
+
+</body>
+</html>

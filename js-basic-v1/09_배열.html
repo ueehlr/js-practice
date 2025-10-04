@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배열활용하기</title>
+</head>
+<body>
+    <h2>배열활용하기</h2>
+    <p>
+        1. js의 배열을 java List와 유사함
+        2. 배열의 저장소에는 다양한 type의 값을 저장할 수 있다.
+        3. 인덱스번호로 배열에 있는 값을 출력하고, 저장할 수 있다.
+        4. 길이제한이 없고, 자동으로 증가함 * 공간에 대해 미리 설정할 필요가 없다. 
+        -> 자바에서는 공간을 만들어놓고 만들어 놓은 길이 만큼만 넣을 수 있는데 이거는 무한대로 넣기 가능
+        5. 배열은 하나의 객체로 많은 편의 함수를 제공함
+    </p>
+    <script>
+        //배열 선언하기
+        //1. 객체를 생성하는 방법 : new Array(); 선언과 동시에 초기화 할 때는: new Array(값,값,값,...);
+        //2. 리터럴을 이용하는 방법 : []; -> 이걸 많이씀 [값,값,...];
+        
+        let arr=[];
+        let arr2=new Array();
+        console.log(typeof arr, typeof arr2);  //typeof는 자료형 알려주는거
+        console.log(Object.prototype.toString.call(arr)); //toString을 호출하면 
+        //isArray() 메소드를 이용하면 배열인지를 확인할 수 있다
+        console.log(Array.isArray(arr));
+        console.log(Array.isArray(arr2));
+
+        //배열의 길이 확인하기 -> 배열의 length 속성(property)를 이용한다.  property이거 자바의 필드랑 비슷
+        console.log(arr.length);
+        console.log(arr2.length);
+
+        //배열 선언과 동시에 초기화하기
+        arr=[1,2,3,4,5];
+        arr2=new Array('가','나','다','라','마');
+        console.log(arr);
+        console.log(arr2);
+        //다양한 타입을 한개 배열에 저장할 수 있다.
+        arr=[true,"안녕",19,180.5,[10,20,30,40],{name:"유병승",age:19},function(){alert('하이');}];
+        console.log(arr);
+
+        //인덱스를 이용해서 값대입 및 출력하ㅏ기
+        arr[0]="유병승";
+        console.log(arr[0]);
+        arr[1]=19;
+        arr[2]=[50,60,70];
+        arr[3]=(msg)=>console.log(msg);
+
+        //!!!!!!!!!!!!!!!!!!!!!!!!!!!!함수는 값 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+        //배열에 저장된 배열 접근
+        console.log(arr[2][0]); //배열의 2번째 인덱스 안에 있는 0번째 인덱스 // 이렇게 하면 이차원배열식 접근 -> 배열 안에 배열 접근
+        //배열에 저장된 함수 호출하기ㅏ
+        // arr[3]("우와!");
+        // arr[arr.length-1]();
+
+        // 길이에 제한이 없음
+        arr[7]=100;
+        console.log(arr);
+
+        arr[10]=200;
+        console.log(arr);
+        console.log(arr[8]);
+        console.log(arr[9]); //9번 자리가 비어있어서 이렇게 하면 undefined 
+
+        // 반복문을 이용해서 배열에 저장된 데이터 순회하기
+        for(let i=0; i<arr.length; i++){
+            if(typeof arr[i]=='function')
+                arr[i]();
+            else
+            console.log(arr[i]);
+        }
+
+        // for of 구문을 이용할 수 있다. -> 위에 for문 돌리는거랑 같은 결과 출력하는데 이게 더 짦음
+        // for(변수 of 배열명){ }
+        for(let e of arr){
+            console.log(e);
+        }
+    </script>
+
+    <h3>배열객체가 제공하는 함수 활용하기</h3>
+    <h2>indexof("찾을값") : 매개변수로 전달된 값과 일치하는 요소를 찾아 인덱스 번호를 반환</h2>
+    <script>
+        let names=["유병승","김주환","김솔민","유지희","김지연","서보민"];
+        console.log('서보민찾기',names.indexOf("서보민"));
+        console.log('없는값',names.indexOf('강요한'));
+        if(names.indexOf('박진형')==-1){
+            names[names.length-1]='박진형';
+        }
+        console.log(names);
+    </script>
+
+    <h3>concat : 두개이상의 배열을 합쳐주는 기능</h3>
+
+    <script>
+        let food=["김밥","라면","떡볶이","오뎅"];
+        let animal=["강아지","고양이","코끼리","하마","돼지"];
+        let result=food.concat(animal).concat([1,2,3,4]); 
+        console.log(result);
+        console.log(food,animal);
+    </script>
+
+    <h3>join : 배열을 문자열로 변경해주는 기능</h3>
+    <script>
+        result=food.join("-");
+        console.log(result, typeof result);
+
+    </script>
+
+    <h3>reverse : 배열에 순서를 변경해주는 기능</h3>
+    <script>
+        console.log("변경전",food);
+        food.reverse();
+        console.log("변경후",food);
+    </script>
+
+    <p>데이터를 추가,수정,삭제</p>
+    <script>
+        let fruit=["오렌지","딸기","배","사과","포도","자두","망고","복숭아"];
+    </script>
+    <h4> push() : 배열의 마지막인덱스에 값을 추가하는 함수</h4>
+    <Script>
+        console.log(fruit);
+        fruit.push("키위");
+    </Script>
+
+    <h4>pop() : 배열의 마지막 인덱스 값을 삭제하는 함수 -> 앞에있는 값 자르고 싶을 떄</h4>
+    <script>
+        result=fruit.pop();
+        console.log(fruit);
+        console.log('반환값',result);
+    </script>
+
+    <h4>shift() : 0번인덱스의 값을 삭제하는 함수 -> 뒤에있는 값 자르고 싶을 떄 </h4>
+    <script>
+        console.log(fruit);
+        fruit.shift();
+        console.log(fruit,result);
+    </script>
+
+    <h4>unshift() : 0번 인덱스 값을 추가하는 함수</h4>
+    <script>
+        fruit.unshift("수박");
+        console.log(fruit);
+    </script>
+
+    <h4>slice(시작인덱스[,끝인덱스]) : 배열에 일부 인덱스를 복사해서 새로운 배열을 만들어주는 함수</h4>
+    <script>
+        result=fruit.slice(3);
+        console.log(result);
+        result=fruit.slice(3,6);
+        console.log(result);
+    </script>
+
+    <h4>splice(시작인덱스,지울갯수[,추가할값,추가할값,...]) : 배열의 특정 위치에 값을 삭제하고, 지정한 위치에 새로운 값을 추가하는 기능</h4>
+    <script>
+        console.log(fruit);
+        fruit.splice(3,4);
+        console.log(fruit);
+        fruit.splice(0,3,"자몽","리치","람부탄","망고스틴","바나나");
+        console.log(fruit);
+    </script>
+
+    <h4>includes() : 배열에 저장된 값 중 매개변수와 일치하는 값이 있는지 확인하는 기능</h4>
+    <script>
+        console.log(fruit.includes("수박"));  //수박 없어서 false뜸
+        console.log(fruit.includes("리치"));  //리치 있어서 true뜸
+    </script>
+
+    <h3>배열에 저장된 데이터를 수뇌해서 데이터를 조작하는 함수</h3>
+    <p>
+        find() : 배열에서 원하는 데이터 한 개를 찾아서 반환해주는 기능 -> 단일값 하나만 반환
+        filter() : 배열에서 원하는 다수의 데이터를 찾아서 배열로 반환해주는 기능 -> 배열로 반환값
+        map() : 배열에 저장된 데이터를 원하는 방식으로 변환하여 새 배열을 반환해주는 기능 
+        forEach() : 배열의 모든 데이터를 순회하는 기능
+        reduce() : 배열의 특정 값을 기준으로 누적하거나 확인하는 기능
+        sort() : 배열을 정렬해주는 기능(오름차순,내림차순)
+
+        * 여기에 있는 것들은 다 매개변수로 함수를 받아서 처리함
+    </p>
+
+    <ul id="fruit"></ul>
+    <button onclick="statusFruit();">과일확인</button>
+    
+
+    <script>
+        // 여기 중요 다시보기 !!!
+        const statusFruit=()=>{
+            fruit.map(v=>"<li>"+v+"</li>").forEach(v=>{
+                document.querySelector("#fruit").innerHTML+=v;
+            })
+        }
+
+
+        let height=[183.5,168.3,180.5,174.3,195.3,180.5];
+        //find((value,index,oriArray)=>return)를 이용해서 특정값 찾기
+
+        //result=height.find(function(e){
+         //   return e>180;  //여기서 true 나오고 나면 멈춤 
+            //183.5가 제일 먼저 부합하니까 먼저 출력되고 끝남
+        //});
+        result=height.find(e=>e>180); //위에 3줄 안쓰고 이거 한줄로 끝남
+        console.log(result);
+
+        //filter((value,index,oriArr)=>return boolean;)
+        result=height.filter(function(e,index,oriArr){
+            console.log(e,index,oriArr);
+            return e>180;
+        });
+        console.log(result);
+
+        //저장된 과일 중 한 글자인 과일 찾기
+        result=fruit.filter(e=>e.length==3);
+        console.log(result);
+
+        //map((value,index,oriArr)=>return 값) : 반환되는 값으로 새로운 배열을 만듦 
+        fruit.map((v,index,oriArr)=>"<li>"+v+"</li>");
+        console.log(result);
+        result=fruit.map((v,index)=>({id:index,name:v}));  
+        console.log(result);
+
+        //forEach((value,index,oriArr)=>{})
+        height.forEach(v=>console.log(v));  //전체순회 할 때는 forEach 쓰기
+
+        //reduce((prevVal,nextVal)=>return value,[,initValue]) 
+        // 1. initVaule가 없을때는 처음에 preVal 자리에는 returnVal 값이 들어감
+
+        // result=height.reduce((p,n)=>p+n);  //아까 사람들 키 누적해서 더해주는값
+        result=height.reduce((p,n)=>p+n)/height.length;  //평균값 더해주는거
+        console.log(result);
+
+        // result=height.reduce((p,n)=>p>n?p:n); 
+        result=height.reduce(function(p,n){ //이거 짧게 한 줄로 줄인데 바로 위에 주석
+            if(p>n){
+                return p;
+            }else{
+                return n;
+            }
+        });
+
+        //reduce 이용하기
+        const fruit2=()=>{
+            const result=fruit.reduce((prev,next)=>{  //fruit의 내용물을 prev,next로 넣어주고 //reduce 써서 재생성해주는거
+                return prev+"<li>"+ "<li>"+next+"</li>" //웹에 나오게 할꺼니까 li로 묶어주고 (사과 복숭아)
+            },"<li>"+fruit[0]+"</li>");  
+            document.querySelector("#fruit2").innerHTML=result;
+        }
+        console.log(result);
+
+        // 배열 안에 들어있는걱 각 10씩 올리기
+        let salary=[100,200,800,250,400];
+        result=salary.reduce((prev,next)=>{
+            prev.push(next+10);
+            return prev;
+        },[]);
+        console.log(result);
+
+        //sort() : 정렬하기
+        //반환값이 +,-,0
+        //+ : 위치변경, - : 변경안함 , 0: 변경안함        
+        salary.sort((prev,next)=>prev-next);
+        console.log(salary);
+        salary.sort((prev,next)=>next-prev);  //뒤에 값이 더 클때 바꿔라
+        console.log(salary);
+
+        // 역순으로 정렬하기
+        arr2.sort((prev,next)=>{
+            if(prev<next) return +1;
+            else if(prev>next) return -1;
+            else 0;
+        })
+        console.log(arr2);
+
+
+
+
+
+
+    </script>
+
+    <ul id="fruit2"></ul>
+    <button onclick="fruit2">과일확인</button>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

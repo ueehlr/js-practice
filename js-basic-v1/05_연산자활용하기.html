@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>연산자 활용하기</h2>
+    <p>js에서 연산자는 java와 동일</p>
+    <h3>산술연산자</h3>
+    <script>
+        let su=10;
+        let su2=20;
+        let sustr='백';
+        let sustr2= '이백';
+        console.log(su+su2);
+        console.log(su-su2);
+        console.log(su*su2);
+        console.log(su/su2);
+        console.log(su%su2);
+        console.log(sustr-sustr2);        
+    </script>
+
+    <h3>단항연산자</h3>
+    <p>
+        증가, 감소연산자 -> ++, --
+    </p>
+    <script>
+        let count=0;
+        count++;
+        console.log(count);
+        count--;
+        console.log(count);
+        let result=count+++10;
+        console.log(result,count);
+        result=++count+10;
+        console.log(result,count);
+    </script>
+
+    <h3>비교 논리연산</h3>
+    <p>
+        == : 동등비교<br>
+        != : 비동등비교<br>
+        === : 자료형까지 동등비교 -> 형변환 못함<br>
+        !== : 자료형까지 비동등비교 -> 형변환 못함<br>
+        >,<,>=,<= : 숫자 대소비교 <br>
+    </p>
+    <p>
+        && : and / || : or 
+    </p>
+    <script>
+        let num=200;
+        let strNum="200";
+        let num2=100;
+        let strNum2="300";
+        let strNum3="200";
+        console.log(num==strNum);
+        console.log(num===strNum); //num얘는 자료형이 number이고 strNum얘는 자료형이 string이여서 false나옴
+        let str="가나다";
+        let str2="하라바";
+        //문자열에 대한 대소비교 가능 
+        console.log(str<str2);  // 문자열은 사전순으로(아스키코드 값으로 비교가능)
+        
+        console.log(num>num2&&num==strNum);        
+    </script>
+
+    <h3>복합대입연산자</h3>
+    <p>
+        += , -= , *= , /= , ...
+    </p>
+    <table id="target"></table>
+    <button onclick="addTr()">추가</button>
+    <script>
+        let data="";
+        data+="안녕";
+        data+="하이";
+        console.log(data);
+
+        function addTr(){
+        let.tr="<tr>";
+            tr+="<td>유병승<td>";
+            tr+="<td>19<td>";
+            tr+="<td>남<td>";
+            tr+="</tr>";
+
+        decument.getElementById("target").innerHTML+=tr;   //innerHTML 얘도 하나의 저장소
+            }                         
+    </script>
+
+    <h3>삼항연산자</h3>
+    <p>
+        조건식? true:false;
+    </p>
+    <script>
+        let height=175.3;
+        let msg=height>180?"키가크네요":"아쉽네요"
+        console.log(msg);
+    </script>
+
+    <h3>간편연산자</h3>
+    <p>
+        && , ||
+    </p>
+    <script>
+        msg=height>180&&'호힛'; //이러면 호힛 콘솔창에 출력
+        //msg=height>190&&'호힛'; //이러면 false
+        msg=height>170||'호힛';
+        console.log(msg);
+    </script>
+
+    <input type="text" class="msg"> <button onclick="addMsg();">추가</button>
+    <div class="result"></div>
+    <script>
+        function addMsg(){
+            //input.msg에 작성된 내용을 div.result에 누적하여 추가하는 기능 구현하기
+            const msg=document.getElementsByClassName("msg")[0].value;  //인덱스 넘버 써주는거 꼭 !-> 클래스 네임이 같을 수 있어서
+            //getElementsByClassName('msg') 여기 안에는 class명 적어줘야함 -> 규칙이야 ..
+            // input태그에 입력된 값을 받아온거임, 사용자가 입력한 값이 value로 들어옴 그걸 가지고 온거임
+
+            // 받아온 값을 누적해서 출력 , 그게 class result인 곳에서 출력하게 
+            console.log(msg);  //이거 받아온 값 들어가는지 확인
+
+
+            // result class에다가 msg에서 받아온 값을 누적시킴
+            //document.getElementsByClassName('result')[0].innerHTML=msg; 
+            // 뒤에 =msg는 input으로 입력받은 값을 텍스트노드 안에 넣어주는거임 
+
+            //앞줄에다가 + 누적시키기 기능
+           document.getElementsByClassName('result')[0].innerHTML+=msg;   //여기서 선언된 result는 이거 하나 뿐이라 첫번째 인덱스로 지정해주는거임 -> 안그러면 언디파인트뜸
+           // 만약 innerHTML=msg; 이거면 값 넣을때마다 덮어쓰겠지, 하지만 누적해야하니까 +=이걸로다가~
+            // +=
+        }
+    </script>
+    <table>
+        <tr>
+            <td>구분</td>
+            <td>제목</td>
+            <td>작성자</td>
+        </tr>
+    </table>
+    <input type="text" name="div">
+    <input type="text" name="title">
+    <input type="text" name="writer">
+    <button onclick="addBoard();">추가</button>
+    <script>
+        function addBoard(){
+            //input 세개에 작성된 내용으로 tr을 만들어서 위 테이블에 추가하는 기능 구현
+
+            const div=document.getElementsByName("div")[0].value;
+            const title= document.getElementsByName("title")[0].value;
+            const writer= document.getElementsByName("writer")[0].value;
+
+            console.log(div);
+            console.log(title);
+            console.log(writer);
+            
+            document.get
+            
+
+            
+ 
+
+
+        }
+    </script>
+
+
+     
+</body>
+</html>

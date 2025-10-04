@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>조건문활용하기</title>
+</head>
+<body>
+    <h2>조건문활용하기</h2>
+    <p>
+        if문
+            if, if ~ else, if else if else
+        switch문
+            switch(){ case break;}
+    </p>
+
+    <h3>if문 활용하기</h3>
+    <div id="monthCheck">
+        <input type="text" id="month" placeholder="1 ~ 12 입력">
+        <button onclick="monthCheck();">계절확인</button>
+        <div id="result"></div>
+    </div>
+    <script>
+        function monthCheck(){
+            const $container=document.getElementById("result");
+            const month=document.getElementById("month").value;
+            let msg="",color="black";
+            if(month==12||month==1||month==2){
+                msg="겨울입니다.";
+            }else if(month>2 && month<=5){
+                msg="봄입니다.";
+            }else if(month>5 && month<=8){
+                msg="여름입니다.";
+            }else if(month>8 && month <= 11){
+                msg="가을입니다.";
+            }else{
+                msg="개월은 1~12까지만 있습니다.";
+                color="red";
+            }
+            $container.innerHTML="<h2 style=color:"+color+";>"+msg+"</h2>";
+        }
+    </script>
+
+    <h3>switch문이용하기</h3>
+    <script>
+        let num=170.5;
+        // switch(num){
+        //     case 100 : alert("100이야"); break;
+        //     case 200 : alert("200이야"); break;
+        //     case 180.5 : alert("내키야");break;
+        //     default : alert("없어!");break;
+        // }
+        let str="유병승";
+        switch(str){
+            case "유병승" : console.log("유병승이닷");break;
+            default : console.log("유병승이 아니넷!");break;
+        }
+        switch(str=="유병승"){
+            case true : console.log("진위형도 가능하네");break;
+            case false : console.log("호호호 아니네!");break;
+        }
+        console.log(num=="170.5");
+        switch(num){
+            //===으로 동등비교처리
+            case "170.5" : console.log("문자열과 비교");break;
+            default: console.log("문자열은 비교 안돼!");break;
+        }
+    </script>
+
+    <h2>계산기만들기</h2>
+    <!-- 수 두개, 연산자를 각각 입력받고 계산하는 기능 -->
+    <input type="number" class="op" name="su1" placeholder="수입력">
+    <input type="text" size="2"class="op" name="op" placeholder="연산자 입력">
+    <input type="number" class="op" name="su2" placeholder="수입력">
+    <button onclick="calcResult();">계산하기</button>
+    <div id="calcResult"></div>
+    <script>
+        function calcResult(){
+            const $inputs=document.getElementsByClassName("op");
+            const su=Number($inputs[0].value);
+            const su2=Number($inputs[2].value);
+            const op=$inputs[1].value; 
+            let result=0;
+            switch(op){
+                case "+" : result=su+su2;break;
+                case "-" : result=su-su2;break;
+                case "*" : result=su*su2;break;
+                case "/" : result=su/su2;break;
+                default : result="안돼!";break;
+            }
+            const $resultContainer=document.getElementById("calcResult");
+            if(typeof result=="string"){
+                $resultContainer.innerHTML="<h3 style='color:red'>사용할 수 없는 연산자입니다</h3>";
+            }else{
+                $resultContainer.innerHTML="<h3>"+su+op+su2+"="+result+"</h3>";
+            }
+        }   
+    </script>
+    <h3>패스워드 일치여부확인</h3>
+    <!-- 패스워드와 패스워드확인을 입력받고 두값이 일치하는지 확인하는 기능 -->
+    <input type="password" id="password" name="password"><br>
+    <input type="password" id="passwordCk"><span id="checkResult"></span>
+    <button onclick="checkPwd();">패스워드확인</button>
+
+    <script>
+        function checkPwd(){
+            const pw=document.querySelector("#password").value;
+            const pwck=document.querySelector("#passwordCk").value;
+            let msg="패스워드가 일치하지 않습니다";
+            let color="red";
+            if(pw==pwck){
+                msg="패스워드가 일치합니다.";
+                color="green";
+            }
+            document.querySelector("#checkResult").innerHTML="<h4 style='color:"+color+";'>"+msg+"</h4>";
+        }
+    </script>
+
+    <h3>클릭할때마다 이미지가 변경되는 기능</h3>
+    <!-- 3개의 이미지를 선택하여 클릭할때마다 출력되는 이미지가 순차적으로 순환해서 변경되는 기능 -->
+    <button onclick="changeImage();">이미지변경</button>
+    <img id="targetImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBptiIxdBkH3oWA5b9_mVbBS2TfCUrbMwH6qkgBT_E2w&s" 
+    alt="변경이미지" width="200" height="200">
+    <script>
+        //https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBptiIxdBkH3oWA5b9_mVbBS2TfCUrbMwH6qkgBT_E2w&s
+        //https://www.nintendo.co.kr/character/kirby/assets/img/home/kirby-powerful.png
+        //https://ojsfile.ohmynews.com/STD_IMG_FILE/2017/0310/IE002123221_STD.jpg        
+        let count=0;
+        function changeImage(){
+            const $img=document.getElementById("targetImg");
+            let changeSrc="";
+            switch(count++%3){
+                case 0 : changeSrc="https://www.nintendo.co.kr/character/kirby/assets/img/home/kirby-powerful.png";break;
+                case 1 : changeSrc="https://ojsfile.ohmynews.com/STD_IMG_FILE/2017/0310/IE002123221_STD.jpg";break;
+                case 2 : changeSrc="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBptiIxdBkH3oWA5b9_mVbBS2TfCUrbMwH6qkgBT_E2w&s";break
+            }
+            $img.src=changeSrc;
+        }
+    </script>
+</body>
+</html>

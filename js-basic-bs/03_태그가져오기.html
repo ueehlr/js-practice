@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>태그 객체로 가져오기</title>
+</head>
+<body>
+    <h2>html페이지에 선언된 태그 js로 가져오기</h2>
+    <p>
+        js가 제공하는 document객체를 이용해서 페이지에 선언된
+         태그를 js객체로 가져올 수 있다.<br>
+        js에서는 모든 태그를 객체화 처리 -> DOM<br>
+        js에서 객체는 key:value형식으로 되어있음
+    </p>
+    <ol>
+        <li>document.getElementById("아이디속성값") : 
+            태그에 설정되어 있는 id속성의 값과 매개변수 값이 일치하는 태그를 가져올때 사용
+             -> 한개만 가져옴</li>
+        <li>document.getElementsByClassName("클래스 속성값") : 
+            태그에 설정되어 있는 class속성의 값과 매개변수 값이 일치하는 태그들을 가져올때 사용
+            -> 일치하는것 모두 가져옴(다수)
+        </li>
+        <li>
+            document.getElementsByTagName("태그명") : 
+            태그명이 매개변수 값과 일치하는 태그들을 가져올때 사용
+            -> 일치하는것 모두 가져옴(다수)
+        </li>
+        <li>
+            document.getElementsByName("name속성값") : 
+            name속성의 값과 매개변수값이 일치하는 태그들을 가져올때 사용하는
+            -> 일치하는것 모두 가져옴(다수)
+        </li>
+        <li>
+            document.querySelector("선택자") : 선택자로 선택된 한개 태그를 가져올때 사용 -> 1개만 가져옴
+        </li>
+        <li>
+            document.querySelectorAll("선택자") : 선택자로 선택된 모든태그를 가져올때 사용 -> 다수
+        </li>
+    </ol>
+    <p>
+        태그 한개만 가져오는 함수를 이용하면 HTMLElement객체를 반환을 함
+        태그 다수를 가져오는 함수를 이용하면 객체배열방식(List)으로 반환
+    </p>
+    <h2>id속성을 이용해서 태그 가져오기</h2>
+    <p>p태그</p>
+    <div id="target">div</div>
+    <script>
+        var $e=document.getElementById("target");
+        console.log($e);
+        console.dir($e);
+        $e.innerHTML="내가 변경할래!";
+    </script>
+
+    <h2>class속성을 이용해서 태그를 가져오기</h2>
+    <p>
+        태그에 설정되어있는 class속성의 값을 기준으로 태그객체(Element)를 가져옴<br>
+        중복값을 허용하기 때문에 여러객체를 배열방식을 반환<br>
+        각 객체에 접근하려면 배열방식 -> 인덱스번호로 접근<br>
+    </p>
+    <p class="a">p1 a클래스</p>
+    <span class="a b">span a, b클래스</span>
+    <div class="c">div c클래스</div>
+    <h3 class="a b c">h3 a,b,c클래스</h3>
+    <script>
+        var $classElements=document.getElementsByClassName("c");
+        console.log($classElements);
+        //js에서 배열에 접근하는 방식은 자바와 동일함.
+        console.log($classElements[0]);
+        console.log($classElements[1]);
+        console.log($classElements[2]);
+        $classElements[0].innerHTML="이것도 내가 바꾼거";
+    </script>
+
+    <h2>태그명으로 가져오기</h2>
+    <ul>
+        <li>html</li>
+        <li>css</li>
+        <li>javascript</li>
+        <li>jquery</li>
+    </ul>
+    <script>
+        var $tagElements=document.getElementsByTagName("li");
+        console.log($tagElements);
+        $tagElements[9].style.backgroundColor="magenta";
+    </script>
+
+    <h3>name속성으로 태그 가져오기</h3>
+    <input type="checkbox" name="hobby" checked value="코딩"> 코딩
+    <input type="checkbox" name="hobby" value="꽃구경">꽃구경
+    <input type="checkbox" name="hobby" value="맛집">맛집(부풍)
+    <input type="checkbox" name="hobby" value="독서">독서
+    <input type="checkbox" name="hobby" value="숨쉬기">숨쉬기
+    <button onclick="checkData()">checked 확인</button>
+    <script>
+        function checkData(){
+            var hobbies=document.getElementsByName("hobby");
+            console.log(hobbies);
+            console.log(hobbies[0].value);
+            console.log(hobbies[0].name);
+            console.log(hobbies[0].checked);
+            hobbies.forEach(e=>{
+                console.log(e.checked);
+            });
+        }
+    </script>
+    <h2>선택자로 원하는 태그 가져오기</h2>
+    <p>
+        css에서 사용한 선택자를 이용해서 태그를 가져오는 함수를 이용<br>
+        document.querySelector() : 한개만 가져올때 사용<br>
+        document.querySelectorAll() : 다수를 가져올때 사용<br>
+        태그선택자, 선택자>선택자, 선택자 선택자, .명칭, #명칭, [속성명~=속성값], :checked, +....
+    </p>
+    <script>
+        var idselect=document.querySelector("div#target");
+        console.log(idselect);
+        idselect=document.querySelector(".a");
+        console.log(idselect);
+        idselect=document.querySelectorAll(".a");
+        console.log(idselect);
+        idselect=document.querySelectorAll("[type='checkbox']");
+        console.log(idselect)
+    </script>
+
+
+
+
+
+
+</body>
+</html>

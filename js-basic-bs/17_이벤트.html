@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이벤트</title>
+</head>
+<body>
+    <h2>이벤트속성</h2>
+    <p>이벤트가 발생하는 상황 정리해놓은 것</p>
+    <p>
+        1. 마우스에 의해 발생되는 이벤트<br>
+        2. 키보드에 의해 발생되는 이벤트<br>
+        3. input태그에 발생되는 이벤트<br>
+        4. window창에 의해서 발생되는 이벤트<br>
+    </p>
+    <dl>
+        <dt>mouse속성</dt>
+        <dd>click : 마우스 좌클릭했을때 발생하는 속성</dd>
+        <dd>dblclick : 마우스 더블클릭했을때 발생하는 속성</dd>
+        <dd>mouseenter : 마우스포인터가 지정한 element영역에 들어왔을때 발생하는 속성</dd>
+        <dd>mouseleave : 마우스포인터가 지정한 element영역을 벗어났을때 발생하는 속성</dd>
+    </dl>
+    <dl>
+        <dt>keyboard속성</dt>
+        <dd>keyup : keyboard의 key가 올라왔을때 발생하는 속성</dd>
+        <dd>keydown : keyboard의 key가 내려갔을때 발생하는 속성</dd>
+        <dd>keypress : keyboard의 key눌러져있을때 발생하는 속성</dd>
+    </dl>
+    <dl>
+        <dt>input속성</dt>
+        <dd>focus : input태그의 입력창에 커서가 깜빡일때 발생하는 속성</dd>
+        <dd>blur : input태그의 입력창에 커서가 사라졌을때 발생하는 속성</dd>
+        <dd>change : input태그의 입력값이 저장되었을대 발생하는 속성 * select태그에서 사용</dd>
+        <dd>submit : input태그의 submit타입을 클릭했을때 발생하는 속성</dd>
+        <dd>reset : input태그의 reset타입을 클릭했을떄 발생하는 속성</dd>
+    </dl>
+    <dl>
+        <dt>window속성</dt>
+        <dd>load : 페이지의 내용이 모두 로드된 후에 발생하는 속성</dd>
+        <dd>resize : 윈도우창의 크기가 변경되었을때 발생하는 속성</dd>
+        <dd>scroll : 윈도우창의 scroll이 조정되었을때 발생하는 속성</dd>
+    </dl>
+
+    <h2>3가지 방식으로 이벤트 설정하기</h2>
+    <div id="container">
+        <ul>
+            <li>고전방식으로 이벤트설정</li>
+            <li onmouseleave="alert('인라인방식');">인라인방식으로 설정</li>
+            <li>표준방식으로 설정</li>
+        </ul>
+    </div>
+    <script>
+        const lis=document.querySelectorAll("#container li");
+        //고전방식 : 이벤트 속성에 핸들러를 대입하는 방식
+        // lis[0].onmouseenter=function(event){
+        //     alert("고전방식으로 이벤트 설정");
+        // }
+        lis[0].onmouseenter=oriEventHandler;
+        function oriEventHandler(event){
+            alert("선언적함수 이용");
+        }   
+
+        //표준이벤트설정
+        lis[2].addEventListener("dblclick",function(event){
+            alert("표준방식으로 이벤트설정");
+        });
+    </script>
+
+    <h2>이벤트 핸들러가 실행될때 인수로 Event객체를 전달해줌</h2>
+    <p>
+        Event 브라우저가 생성해서 전달해주는 이벤트정보를 저장한 객체<br>
+        설정한 이벤트속성에 따라 Event객체도 달라짐<br>
+        e.target속성 : 이벤트가 발생한 태그
+        e.key : keyboard이벤트에서 눌린키를 확인할때 사용<br>
+
+    </p>
+    <div id="eventObj">
+        <p>마우스이벤트</p>
+        <input type="text" id="keyboardEvent">
+        <button ondblclick="testbdClick(event,'test');">더블클릭</button>
+        <!-- element.ondblclick=function(event){
+            testbdClick();
+        } -->
+    </div>
+    <script>
+        const testbdClick=(e,msg)=>{
+            console.log(e,msg);
+        }
+        const $p=document.querySelector("#eventObj>p");
+        $p.addEventListener("click",e=>{
+            console.log(e);
+        });
+        const $input=document.querySelector("#eventObj>input");
+        $input.addEventListener("keyup",(()=>{
+            let msg='test';
+            return (e=>{
+                console.log(e,msg);
+                const presskey=e.key;
+                // console.log(presskey);
+                if(presskey=='Enter'){
+                    location.assign(`https://search.naver.com/search.naver?query=${e.target.value}`);
+                }
+            })
+            })()
+        );
+        window.addEventListener("resize",e=>{
+            console.log(e);
+        });
+    </script>
+
+    <h3>input태그 이벤트 이용하기</h3>
+    <div id="inputEvent">
+        아이디 <input type="text" name="userId" id="userId"><span id="msg"></span><br>
+        패스워드 <input type="password" name="password" id="password"><br>
+        패드워드확인 <input type="password" id="passworck">
+        <div id="pwcheckresult">
+            <span class="result">비밀번호가 일치합니다.</span>
+            <span class="result">비밀번호가 일치하지 않습니다.</span>
+        </div>
+        <select name="type" id="type">
+            <option value="제목">제목</option>
+            <option value="내용">내용</option>
+            <option value="작성자">작성자</option>
+        </select>
+        <input type="search" name="keyword" id="keyword">
+    </div>
+    <style>
+        #pwcheckresult>.result{
+            display:none;
+        }
+    </style>
+    <script>
+        document.getElementById("type").addEventListener("change",e=>{
+            console.log(e.target.value);
+        });
+        document.querySelector("#passworck").addEventListener("keyup",e=>{
+            const pw=document.getElementById("password").value.trim();
+            const pwck=e.target.value.trim();
+
+            if(pw==pwck){
+                document.querySelectorAll(".result")[0].style.display='inline';
+                document.querySelectorAll(".result")[1].style.display='none';
+            }else{
+                document.querySelectorAll(".result")[0].style.display='none';
+                document.querySelectorAll(".result")[1].style.display='inline';
+            }
+        })
+        const $userId=document.querySelector("#inputEvent>#userId");
+        $userId.addEventListener("focus",e=>{
+            e.target.style.backgroundColor="magenta";
+            e.target.style.borderStyle="none";
+            e.target.nextElementSibling.innerText="아이디는 4글이상으로 입력하세요";
+        });
+        $userId.addEventListener("blur",e=>{
+            e.target.style.backgroundColor="white";
+            e.target.style.borderStyle="dotted";
+            // alert("test");
+            // e.target.focus();
+            e.target.nextElementSibling.innerText="";
+        })
+    </script>
+     <form name="myform" action="" ><!--onsubmit="return false;" -->
+        <input type="text" name="test">
+        <input type="submit" value="전송" onclick="return false">
+        <input type="reset" value="취소">
+    </form>
+
+    <script>
+        let formdata={};
+        myform.addEventListener("reset",e=>{
+            for(let element of e.target.children){
+                if(element.localName=="input"&&element.type=='text'){
+                    formdata[element.name]=element.value;
+                }
+            }
+        });
+        // console.log(myform);
+        // console.log(password);
+        // myform.addEventListener("submit",e=>{
+        //     // alert("보낼까??");
+        //     let flag=false;
+        //     for(let element of e.target.children){
+        //         if(element.type=='text'&& element.value.length<5){
+        //             flag=true;
+        //             break;
+        //         }
+        //     }
+        //     if(flag){
+        //         alert("데이터는 5글자 이상 작성해야합니다.");
+        //         e.preventDefault();//기본이벤트를 막기!
+        //     }
+        // });
+    </script>
+
+    <h3>a태그 막기</h3>
+    <a href="http://gdu.co.kr" id="gdu">
+        구디아카데미
+    </a>
+    <script>
+        gdu.addEventListener("click",e=>{
+            alert("로그인 후 이용할 수 있습니다.");
+            e.preventDefault();
+        });
+    </script>
+
+    <h3>윈도우 이벤트</h3>
+    <p>윈도우창에 대한 이벤트를 설정</p>
+    <script>
+        window.addEventListener("scroll",e=>{
+            console.log(e);
+            console.log(window.innerHeight);
+            console.log(window.scrollX,window.scrollY);
+        })
+    </script>
+
+
+    <h3>버블링 차단하기</h3>
+    <p>
+        자식에서 발생한 이벤트를 부모에게 전달하는 현상
+    </p>
+    <div id="container3" class="test">
+        parent
+        <div class="test">
+            child
+            <div class=test>
+                innerChild
+            </div>
+        </div>
+    </div>
+    <style>
+        div#container3{
+            width:400px;
+            height:300px;
+            border:1px solid magenta;
+        }
+        .test{
+            padding:20px;
+            border:1px dotted skyblue;
+        }
+    </style>
+    <script>
+        document.querySelectorAll(".test").forEach(e=>{
+            e.addEventListener("click", e=>{
+                alert(e.target.innerText);
+                e.stopPropagation();//버블링 차단!
+            })
+        })
+    </script>
+
+    <h2>생성한 태그에 이벤트 설정하기</h2>
+    <div id="container4">
+
+    </div>
+    <button onclick="addEventNewElement(event)">생성하기</button>
+    <script>
+        const addEventNewElement=(e)=>{
+            const $btn=document.createElement("button");
+            $btn.innerText="클릭해봐~!";
+            $btn.addEventListener("click",e=>{
+                const r=Math.floor(Math.random()*255);
+                const g=Math.floor(Math.random()*255);
+                const b=Math.floor(Math.random()*255);
+                e.target.style.backgroundColor=`rgb(${r},${g},${b})`;
+            });
+            container4.appendChild($btn);
+        }
+    </script>
+
+    <h3>브라우저에서 영속서 있는 데이터 저장하기</h3>
+    <p>
+        localStorage, sessionStorage객체를 이용해서 저장<br>
+        localStorage : 브라우저에서 영속성있게 저장하는 객체 -> 브라우저를 종료해도 유지되는데이터 <br>
+        sessionStorage : 브라우저에서 영속성있게 저장하는 객체 -> 브라우저를 종료하면 삭제<br>
+        key:value형식으로 데이터를 저장
+    </p>
+    <input type="text" id="userId2">
+    <input type="checkbox" id="saveId">아이디저장
+    <script>
+        saveId.addEventListener("click",e=>{
+            if(e.target.checked){
+                localStorage.setItem("userId",userId2.value);
+            }else{
+                localStorage.removeItem("userId");
+            }
+
+        });
+        console.log(localStorage);
+        console.log(sessionStorage);
+        //저장하기
+       //localStorage.setItem("userId","admin");
+
+       //sessionStorage.setItem("token","123afewwef");
+       //localStorage.removeItem("userId");
+
+        console.log(localStorage.getItem("userId"));
+        if(localStorage.getItem("userId")!=null){
+            userId2.value=localStorage.getItem("userId");
+            saveId.checked=true;
+        }
+    </script>
+
+    <h3>코드로 이벤트 발생시키기</h3>
+    <button id="target3" onclick="test2();">클릭</button>
+    <script>
+        const test2=()=>{
+            alert("클릭함");
+            // console.log(type);
+            console.log(type.onchange);
+        }
+       // type.change();
+        target3.click();
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

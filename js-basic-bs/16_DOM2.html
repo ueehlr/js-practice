@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Element속성 다루기</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</head>
+<body>
+    <h2>Element 주요속성</h2>
+    <script>
+        console.log(document.getElementsByTagName("h2"));
+    </script>
+
+    <h3>class속성</h3>
+    <p>
+        태그에 설정하는 클래스 속성을 설정하는것, Element객체에서 두개의 속성으로 저장을 함<br>
+        classList : 배열방식으로 태그에 설정된 클래스들을 저장<br>
+        className : 문자열로 태그에 설정된 클래스들을 저장<br>
+    </p>
+    <div id="container">
+        <p class="test font">속성</p>
+        <ul>
+            <li>html</li>
+            <li>css</li>
+            <li>javascript</li>
+            <li>jquery</li>
+        </ul>
+    </div>
+    <button onclick="changeClass();">변경하기</button>
+    <button onclick="removeClass();">삭제하기</button>
+    <button onclick="colorChange();">색변경</button>
+    <button onclick="checkLearn();">배운것 확인</button>
+    <button onclick="newTag();">새로운태그</button>
+    <script>
+        const newTag=()=>{
+            const $new=document.createElement("p");
+            $new.innerText="우와 내가생성함";
+            $new.classList.add("text-bg-primary");
+            $new.classList.add("text-danger");
+            $new.classList.add("badge");
+            document.getElementById("container").appendChild($new);
+        }
+        const checkLearn=()=>{
+            const $lis=document.querySelectorAll("#container>ul>li");
+            $lis.forEach(e=>{
+                if(e.innerText=='html'||e.innerText=='css'){
+                    e.classList.add("text-muted");
+                }else{
+                    e.classList.add("text-danger");
+                }
+            });
+        }
+        const colorChange=()=>{
+            const $p=document.querySelector("#container>p");
+            $p.classList.add("text-muted");
+            $p.classList.add("text-center");
+        }
+        const removeClass=()=>{
+            const $p=document.querySelector("#container>p");
+            //$p.classList.add("a");
+            $p.classList.remove("test");
+        }
+        const changeClass=()=>{
+            //클래스 속성값 변경하기
+            //a 클래스 추가하기
+            const $p=document.querySelector("#container>p");
+            // $p.className+=" a";
+            $p.classList.add("a");
+        }
+        const $p=document.querySelector("#container>p");
+        console.dir($p);
+    </script>
+    <style>
+        .a{
+            font-size:30px;
+            color:lime;
+        }
+        .b{
+            font-size:20px;
+            color:magenta;
+        }
+        .test{
+            background-color:orange;
+        }
+    </style>
+
+    <button onclick="loadingClick();">클릭</button>
+    <div id="loading"></div>
+    <script>
+        const loadingClick=()=>{
+            document.querySelector("#loading").classList.add("spinner-border");
+            setTimeout(()=>{
+                document.querySelector("#loading").classList.remove("spinner-border");
+            },3000)
+        }
+    </script>
+
+    <h3>tagName, localName</h3>
+    <p>
+        태그이름을 저장하는 속성, tagName에는 대문자로 태그명이 설정됨.
+    </p>
+    <button onclick="checkTagName();">태그명확인</button>
+    <script>
+        const checkTagName=()=>{
+            const $body=document.querySelectorAll("body *");
+            console.log($body);
+            $body.forEach(e=>{
+                console.log(e.tagName);
+                console.log(e.localName);
+                if(e.tagName=='H2'||e.tagName=='P'){
+                    e.classList.add("text-center");
+                }
+            });
+        }
+    </script>
+
+    <h3>style속성이용하기</h3>
+    <p>
+        element의 style속성에는 CSSStyle객체가 저장이 되어있음 <br>
+        CSSStyle객체에는 css를 적용할때 필요한 속성들이 있음.<br>
+        CSSStyle객체의 속성명은 css와 동일하게 설정이 되어있음<br>
+        -를 사용한 속성은 대문자로 구분해서 표시<br>
+        예) border-radius -> borderRadius, font-size -> fontSize 
+    </p>
+    <div id="stylecontainer">
+        <p>style속성변경</p>
+    </div>
+    <button onclick="changeStyle();">변경하기</button>
+    <button onclick="removeStyle();">스타일지우기</button>
+    <script>
+        const changeStyle=()=>{
+            const $p=document.querySelector("#stylecontainer>p");
+            console.log($p.style);
+            $p.style.fontSize="20px";
+            $p.style.textDecoration="overline";
+            $p.style.backgroundColor="magenta";
+            $p.style.color="lime";
+        }
+        const removeStyle=()=>{
+            const $p=document.querySelector("#stylecontainer>p");
+            $p.style.backgroundColor="";
+        }
+    </script>
+    <h3>특정태그의 내용을 삭제할때</h3>
+    <div id="removeContent">
+        <p>1</p>
+        <p>2</p>
+        <p>3</p>
+        <p>4</p>
+        <p>5</p>
+        <p>6</p>
+        <p>7</p>
+        <p>8</p>
+        <p>9</p>
+        <p>10</p>
+    </div>
+    <button onclick="removeContent();">비우기</button>
+    <script> 
+        const removeContent=()=>{
+            document.getElementById("removeContent").innerHTML="";
+        }
+    </script>
+    <div id="container2">
+        <img src="" alt="">
+        <input type="text">
+    </div>
+    <button onclick="changeImage();">이미지변경</button>
+    <button onclick="changeInput();">입력변경</button>
+    <script>
+        const changeImage=()=>{
+            const img=document.querySelector("#container2>img");
+            img.src="https://img.wowtv.co.kr/wowtv_news/dnrs/20200820/2020082011394406199d3244b4fed182172186127.jpg";
+            img.width="200";
+            img.height="200";
+        }
+        const changeInput=()=>{
+            const $input=document.querySelector("#container2>input");
+            $input.value="";
+            $input.placeholder="이건 힌트";
+        }
+    </script>
+
+    <h3>특정태그의 주변태를 확인하는 속성</h3>
+    <p>
+        특정태그를 기준으로 원하는 태그를 가져올때 사용<br>
+        자식, 부모, 형제(위,아래) 속성으로 저장하고 있음.<br>
+    </p>
+    <ul>
+        <li>children : 직접 연결된 자식태그를 저장한 속성</li>
+        <li>parentElement : 바로위 부모태그를 저장한 속성</li>
+        <li>previousElementSibling : 같은 레벨에 있는 바로 앞(위)에 있는 태그를 저장한 속성</li>
+        <li>nextElementSibling : 같은 레벨에 있는 바로 뒤(밑)에 있는 태그를 저장한 속성</li>
+    </ul>
+    <div id="searchTag">
+        <h2>난 h2야</h2>
+        <ul>
+            <li>html</li>
+            <li>css</li>
+            <li>javascript</li>
+            <li>jquery</li>
+        </ul>
+        <h2>난 h2 2</h2>
+        <p>난 p야</p>
+        <h3>난 h3야</h3>
+    </div>
+    <button onclick="searchTag();">태그 탐색하기</button>
+    <script>
+        const searchTag=()=>{
+            const $container=document.getElementById('searchTag');
+            console.dir($container);
+            for(let e of $container.children){
+                if(e.localName=='p'){
+                    e.className="text-danger text-center text-bg-success";
+                    e.style.textShadow="3px 3px 5px yellow";
+                }else if(e.localName.includes('h')){
+                    e.className="text-success text-end text-bg-danger";
+                    e.style.textShadow="3px 3px 5px green";
+                }   
+            }
+            // 형제태그확인
+            console.log($container.previousElementSibling.previousElementSibling);
+            console.log($container.nextElementSibling.nextElementSibling);
+
+            // 부모태그확인
+            console.log($container.parentElement.parentElement);
+        }
+    </script>
+    <div id="tableconatiner">
+        <table class="table" width="500">
+            <tr>
+                <td>1</td>
+                <td>2</td>
+                <td>
+                    <button onclick="addRow(event)">row생성</button>
+                </td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>4</td>
+                <td><button onclick="addRow(event)">row생성</button></td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>6</td>
+                <td><button onclick="addRow(event)">row생성</button></td>
+            </tr>
+        </table>
+    </div>
+    <script>
+        const addRow=(e)=>{
+            console.log(e.target);
+            const $tr=document.createElement("tr");
+            for(let i=0;i<3;i++){
+                const $td=document.createElement("td");
+                $td.innerText=(i+1);
+                $tr.appendChild($td);
+            }
+            const $target=e.target.parentElement.parentElement;
+            console.log($target);
+            $target.insertAdjacentElement("afterend",$tr);
+        }
+    </script>
+    <div id="menu">
+        <table>
+            <tr>
+                <td>100</td>
+                <td><button onclick="changeColor(event);">변경</button></td>
+            </tr>
+            <tr>
+                <td>200</td>
+                <td><button onclick="changeColor(event);">변경</button></td>
+            </tr>
+            <tr>
+                <td>300</td>
+                <td><button onclick="changeColor(event);">변경</button></td>
+            </tr>
+        </table>
+    </div>
+    <!-- 
+        클릭한 버튼의 앞에 있는 숫자배경색을 변경
+        그 태그의 값이 100이면 배경색 빨강, 글자색은 흰색
+        200이면 배경색 오렌지, 글자색은 초록색
+        300이면 배경색 yellow, 글자색은 파랑색
+    -->
+    <script>
+        const changeColor=(e)=>{
+            const $preTd=e.target.parentElement.previousElementSibling;
+            let color="",back="";
+            switch($preTd.innerText){
+                case "100" : color="white";back="red";break;
+                case "200" : color="green";back="orange";break;
+                case "300" : color="blue";back="yellow";break;
+            }
+            $preTd.style.color=color;
+            $preTd.style.backgroundColor=back;
+        }
+    </script>
+
+    
+
+
+
+
+
+
+
+
+
+
+    
+</body>
+</html>

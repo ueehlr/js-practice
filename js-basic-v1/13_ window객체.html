@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h2>윈도우객체가 제공하는 함수 이용하기</h2>
+    <p>
+         브라우저(창)가 실행되면 한 개의 window 객체가 생성된다.
+        window객체는 브라우저의 창(탭) 마다 한개씩 존재
+        window객체의 속성으로 BOM객체, DOM객체가 있음
+        BOM : 브라우저를 다루는 객체 -> location, navigator, history, screen
+        DOM : html 문서를 다루는 객체 -> documentm, Element
+        </p>
+    
+    <script>
+        //url주소를 바꾸는거 (요청을 날려보내주는거) form태그 a태그
+
+        console.log(window);
+    </script>
+
+    <h2>새창만들기 window.open()</h2>
+    <p>
+        open(param1,param2,param3) : 새창을 만들어주는 함수
+        1 : 새창을 만들었을때 연결될 URL주소 설정 - String
+        2 : 새창을 만드는 방법 (_blanck(새창),_self(현재창)) -string
+        3 : 새창에 대한 옵션(크기,위치,메뉴옵션 등) -string
+        return 생성된 윈도우객체 
+    </p>
+    <button onclick="createWin()">새창만들기</button>
+    <script>
+        const createWin=()=>{
+            // const child =window.open();
+            // console.log(child);
+            // 새창을 생성할때 원하는 주소로 열기
+            // open("http://gdu.co.kr","_self");  //"_self" 이렇게 하면 자기 자신의 페이지가 바뀜
+            // open("http://gdu.co.kr","_blank","width=200","height=300, top=500,left=500");
+            const child=open("12_ES6문법.html","_blank","width=500, height=900");
+            //주소 : /프로젝트명/서비스주소명.do
+
+            let temp=`<script>`;
+                temp+="function sendData(){";
+                temp+="let parentElement=opener.document.getElementById('target');";
+                temp+="let val=document.getElementById('data').value;";
+                temp+="parentElement.innerHTML+='<h2>'+val+'</h2>';";
+                temp+="}";
+                temp+="</";
+                temp+="script>";
+            
+            child.document.write("<html><body><h2>부모태그 수정하기</h2>"
+                +"<input type='text' id='data'><button onclick='sendData();'>변경하기</button>"
+                +temp+"</body></html>");
+        }
+    </script>
+    <div id="target"></div>
+
+    <h3>생성된 윈도우 닫기</h3>
+    <button onclick="createWin1();">윈도우 생성하기</button>
+    <button onclick="closeWin();">윈도우 닫기</button>
+    <button onclick="thisClose();">현재창 닫기</button>
+    <script>
+    let targetWin;
+    const createWin1=()=>{
+        targetWin=open("","width=400,height=400");
+    }
+    const closeWin=()=>{
+        targetWin.close();
+    }
+    const thisClose=()=>{
+        close();
+    }
+    </script>
+
+    <h3>setTimeout(), setInterval()</h3>
+    <p>
+        setTimeout : 일정시간 이후에 특정 로직이 실행되는 기능 구현 -> 페이지 로딩 후 1번만 실행
+        setInterval : 일정시간 간격으로 특정로직을 실행하는 기능 구현 -> 종료시까지 (페이지를 이동한다거나)
+        두개의 매개변수 전달
+        1 : 실행할 로직이 있는 함수
+        2 : 특정시간 number -> ms초 1/1000 ->  1000은 2초, 2000은 2초
+    </p>
+
+    <script>
+
+        setTimeout(()=>{
+            alert("3초 후 실행");
+        },3000)
+    </script>
+
+    <div>
+        <h1>페이지가 이동되었습니다. 3초후 다른 페이지로 이동하겠습니다.</h1>
+    </div>
+    <script>
+        // setTimeout(()=>{
+        //     location.href="https://www.instagram.com/___jihee____/";            
+        // },3000);
+            setInerval(()=>{
+                const today=new Data();
+                const $container=document.getElementById("dataContainer");
+                $container.innerHTML=`${today.toTimeString().substring(0,today.toTimeString().indexOf(" "))}`;                
+            },1000);            
+    </script>
+
+    <div id="test">
+        <div id="time"></div>
+        <h4>1. js에서 태그정보를 가져올때 사용하는 객체는? <small>제한시간: <span>10</span></small></h4>
+        <p><label>1) <input type="radio" name="1" value="window">window</label></p>
+        <p><label>2) <input type="radio" name="1" value="navigator">navigator</label></p>
+        <p><label>3) <input type="radio" name="1" value="document">document</label></p>
+        <p><label>4) <input type="radio" name="1" value="location">location</label></p>
+        <button onclick="stopQz();">저장</button>
+    </div>
+    
+    <script>
+            const timeinter=setInterval(()=>{  //매개변수 하나는 함수, 하나는 초 //  const timeinter 여기에는 인터발에 대한 id값이 들어감
+            let limitTime=document.querySelector("small>span"); 
+            const curTime=Number(limitTime.innerText);
+            if(curTime!=0){
+                limitTime.innerText=curTime-1;
+            }else{
+                alert("시간이 초과되었습니다!");
+                clearInterval(timeinter); //이렇게 해서 멈춤
+                document.querySelectorAll("#test input[type='radio']") //id가 test인 애들 아래 있는 input태그의 type이 radio인 애들
+                .forEach(e=>{
+                    e.disabled=true; //이렇게 하면 선택 못하게 막음 
+                })
+            }
+        },1000) //1초에 한번씩 가게 해야 하니까 1000
+        // clearTimeout(), clearInterval() 함수를 이용해서 setInterval, setTimeout함수의 실행을 종료할 수 있음
+        // 매개변수에는 timeout, interval id값을 전달해야함
+        const stopQz=()=>{
+            clearInterval(timeinter);
+        }
+
+    </script>
+
+    <script>
+        let flag=true;
+        setInterval(() => {
+            const target=document.getElementById("change");
+            if(flag){
+                target.style.backgroundColor="margenta";
+            }else{
+                target.style.backgroundColor="lime";
+            }
+            flag=!flag;
+        }, 100);
+    </script>
+
+    <h3>창에 대한 위치, 크기를 변경하는 함수</h3>
+    <p>
+        moveTo(x,y) : 윈도우 위치를 변경하는 함수
+        resize(w,h) : 윈도우 창크기를 변경하는 함수
+    </p>
+
+    <button onclick="moveWindow();">창위치변경</button>
+    <button onclick="sizeWindow();">창크기변경</button>
+    <button onclick="autoWindow();">자동변경</button>
+    <script>
+        const moveWindow=()=>{
+            const x=Math.floor(Math.random()*2000+1);
+            const y=Math.floor(Math.random()*2000+1);
+            targetWin.moveTo(x,y);
+        }
+        const sizeWindow=()=>{
+            const width=Math.floor(Math.random()*2000+1);
+            const height=Math.floor(Math.random()*2000+1);
+            targetWin.resizeTo(width,height);
+        }
+        const autoWindow=()=>{
+            setInterval(()=>{
+            moveWindow();
+            sizeWindow();
+            });
+        }
+    </script>
+    <h4>윈도우속성 중 onload이용하기 (on이 있으면 자동으로 실행)</h4>
+    <p>
+        페이지의 내용을 모두 읽어 온 다음 실행하는 특정함수를 지정
+    </p>
+    <script>
+        window.onload=()=>{
+            // 페이지가 로딩된 후에 한번 실행되는 함수를 지정
+        }
+        const testContainer=document.getElementById("next");
+        testContainer.innerHTML="내가 수정할꺼야";
+    </script>
+    <h2 id="next"></h2>
+
+</body>
+</html>

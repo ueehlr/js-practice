@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04/08복습</title>
+</head>
+<body>
+
+    <script>
+        console.log("앙쥬야 뭐 하고 있엉?");
+        var data="유앙쥬";
+        console.log(data);
+
+        console.log(document.getElementsByTagName("p")[0]); //tagName이 p인애가 배열인가본데 거기 중에 가장 첫번쨰꺼, 근데 지금 비었으니까 undefinded나올듯
+        console.dir(document.getElementsByTagName("p")[0]); 
+    </script>
+
+    <div id="target"></div>
+    <script>
+        // document.getElementById("target").innerHTML="문구추가";
+        // console.log("target");
+
+        
+        console.log(jihee); 
+        var jihee=1; 
+        console.log(jihee);
+
+        let result4=0.2;
+        let result3=0.1;
+        let cir=0.3;
+        console.log((result3+result4)==cir); //이렇게 동등비교하면 false 혹은 true 뜸
+
+        // let은 에러뜨게,  var는 언디파인드
+        // hoisting 변수 선언 전에 변수 존재의 여부를 알게 하는거  //원래라면 없는 변수여야 하는데 값은 안넣어주긴 하나 변수가 있게 하긴 함
+        // DOM : 웹브라우저가 HTML 페이지를 인식하는 방식, 자바스크립트는 컴퓨터 언어이고, HTML은 아닌데 그걸 이어줌 
+        
+     //   var result=confirm("지금배고픈가?")
+    //    console.log(result);
+    //    if(result){
+    //        alert("졸명 산타가 선물안줘요");
+    //    }
+    //    var name=promt("당신의 이름은?");        
+    </script>
+
+    <p>input타입은 스크립트 밖에 있어야 함</p> 
+    <input type="text" id="inputtest"> 
+    <button onclick="checkData();">입력받기</button>
+    <script>
+        function checkData(){
+           // console.dir(document.getElementById("inputtest"));   //이렇게만 출력하면 그냥 주소값 같은거 나옴
+           // console.log(document.getElementById("inputtest").value); //이렇게 .value 하면 사용자가 넣은 값 나옴
+            console.log(document.getElementsByTagName("text").value);  // 왜 이거 undefined 나오지..?
+        }
+    </script>
+
+    <div id="target"></div>
+    <script>
+        // id 속성을 이용해서 태그 가져오기 
+        var $e=document.getElementById("target");
+        console.log($e);
+        // $e.innerHTML="내가 변경할래!";
+    </script>
+    
+    <p>
+        태그에 설정되어 있는 class속성의 값을 기준으로 태극객체(Element)를 가져옴
+        중복값을 허용하기 때문에 여러객체를 배열 방식을 반환
+        각 객체에 접근하려면 배열 방식 -> 인덱스번호로 접근 
+    </p>
+    
+    <p class="a">p1 a클래스</p>
+    <span class="a b">span a,b클래스</span>
+    <div class="c">div c클래스</div>
+    <h3 class="a b c">h3 a,b,c 클래스</h3>
+    <script>
+        var $classElements=document.getElementsByClassName("c");
+        console.log($classElements);
+    </script>
+
+    <p>
+        조건식?true:false;
+    </p>
+    <script>
+        let height=175.3;
+        let msg=height>180?"키커요":"안커요";
+        console.log(msg);
+    </script>
+
+    <script>        
+        msg=height>180||'호힛'; // false 출력 -> 
+        console.log(msg);         
+    </script>
+
+    <input type="text" class="msg">
+    <button onclick="addMsg();">추가</button>
+    <div class="result"></div>
+    <script>
+        function addMsg(){
+        // input.msg에 작성된 내용을 div.result에 누적하여 추가하는 기능 구현하기
+        const qmsg=document.getElementsByClassName("msg")[0].value; //여기서 인덱스 번호 지정해 주는 이유 모르겠음
+        console.log(qmsg);
+
+        document.getElementsByClassName("result")[0].innerHTML+=qmsg; //여기도 인덱스번호 왜,,            
+        }
+    </script>
+
+    <table>
+        <tr>
+            <td>구분ㅇㅇ</td>
+            <td>제목</td>
+            <td>작성자</td>
+        </tr>
+        <tr>
+            <td>dd</td>
+            <td>ss</td>
+            <td>ff</td>
+        </tr>
+    </table>
+    <div>
+        <input type="text" name="div">
+        <input type="text" name="title">
+        <input type="text" name="writer">
+        <button onclick="addBoard();">추가</button>
+    </div>
+    <script>
+        function addBoard(){
+            //input 세 개에 작성된 내용으로 tr을 만들어서 위 테이블에 추가하는 가능을 구현
+            const jidiv=document.getElementsByName("div")[0].value; //여기서 const로 선언해준 변수랑document.getElementsByName("div")[0].value; 
+            const jititle=document.getElementsByName("title")[0].value; //getElementsByName title인 애들을 다 가져와서 배열에 넣어주니까 인덱스 번호 정해줘야함
+            const jiwriter=document.getElementsByName("writer")[0].value;
+
+            console.log(jidiv);
+            console.log(jititle);
+            console.log(jiwriter);
+
+            const inputDiv=document.getElementsByName("div")[0].value;
+            const inputTitle=document.getElementsByName("title")[0].value;
+            const inputWriter=document.getElementsByName("writer")[0].value;
+
+            let tr= "<tr>";
+                tr+=`<td> ${div} </td>`;
+                tr+=`<td> ${writer} </td>`;
+                tr+=`<td> ${title} </td>`;
+
+            document.getElementsByTagName("table")[0].innerHTML+=jidiv;
+            document.getElementsByTagName("table")[0].innerHTML+=jititle;
+            document.getElementsByTagName("table")[0].innerHTML+=jiwriter;        
+        }        
+    </script>
+
+    <div id="monthCheck">
+        <input type="text" id="month" placeholder="1 ~ 12입력">
+        <button onclick="monthCheck();">계절확인</button>
+        <div id="result"></div>
+    </div>
+        <script>
+        // 조건문 활용하기
+        function monthCheck(){
+            const month=document.getElementById("month").value; //사용자한테 받은 month를 month변수 안에 넣어줌
+            const $container=document.getElementById("result"); //출력하고 싶은 문구를 $container에 담음
+
+            //container를 넣어줌 -> result에 -> 그리고 그 result의 >< 여기 사이에 넣어서 웹에서 보이게할꺼임 
+            let msg="";
+            if(month==1||month==2||month==12){
+                msg=month+"월은 겨울입니다.";
+            }else if(month==3||month==4||month==5){
+                msg=month+"월은 봄입니다.";
+            }else if(month==6||month==7||month==8){
+                msg=month+"월은 여름입니다.";
+            }else if(month==9||month==10||month==11){
+                msg=month+"월은 가을입니다.";
+            }else{
+                msg="잘못된 숫자를 입력하셨습니다.";
+            }
+            $container.innerHTML=msg;
+        }
+    </script>
+
+    <!-- 계산기 만들기 -->
+    <!-- 수 두개, 연산자를 각각 입력받고 계산하는 기능 -->
+
+    <!-- 먼저 버튼이랑 입력창 만들기 -->
+    <input type="number" class="op" id="su1" placeholder="첫 번째 수">
+    <input type="text"size="2" class="op" id="op" placeholder="연산자입력">
+    <input type="number" class="op" id="su2" placeholder="두 번째 수">
+    <button onclick="calcResult();">계산하기</button>
+    <div id="calcResult"></div>
+    <script>
+        function calcResult(){
+            const su1=document.getElementById("su1").value;
+            const su2=document.getElementById("su2").value;
+            const op=document.getElementById("op").value;
+            const op=document.getElementById("d").value;
+            const                        
+
+        }        
+    </script>
+
+    <!-- 자바스크립트에서 객체는 key:value 형식의 구조를 가진다 
+        객체에 선언된 key는 하나의 변수로 보면 된다. 모든 자료형을 저장할 수 있다. (key가 하나의 변수라고 생각 _ 자바에서의 필드라고 생각)
+        key값은 같은 key값에 두번 정보를 넣으면 제일 마지막껄로 덮어쓰기 됨.        
+    -->
+
+    <script>
+        let obj={}; //obj라는 객체 생성 
+        obj={
+            name:"유앙쥬",
+            age:5,
+            hobby:['간식먹기','공놀이하기','언니랑뽀뽀하기'],
+            item:{
+                name:"강아지패딩",
+                price:60000
+            },
+            getString:function(){
+                return this.name+" "+this.age+" "+this.hobby;
+            }            
+        }
+        console.log(obj);
+        
+        // 생성된 객체에 접근하기
+        // 객체에 접근할때는 key값을 이용해서 접근
+        // 객체명.key값 
+        // 객체명['key값']
+        console.log(obj.name);
+        console.log(obj['age']);
+
+
+    </script>
+
+
+
+
+    
+
+
+    
+
+</body>
+</html>

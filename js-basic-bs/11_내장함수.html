@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내장함수활용하기</title>
+</head>
+<body>
+    <h2>js에서 제공하는 객체의 함수이용하기</h2>
+    <p>
+        String, Number, Math, Date, Element, Document, Event......
+    </p>
+
+    <h3>String객체가 제공하는 함수 활용하기</h3>
+    <div id="resultContainer"></div>
+    <script>
+        //1. 영문자를 대문자, 소문자로 변경해주는 함수 -> toUpperCase(), toLowerCase();
+        let temp="abCdeFGhi";
+        console.log(temp.toUpperCase());
+        console.log(temp.toLowerCase());
+        
+        //2. 문자열의 길이를 확인하기 -> length속성을 이용
+        console.log(temp.length);
+        //3. 문자열의 각 문자를 출력해주는 함수 -> charAt(index);
+        for(let i=0;i<temp.length;i++){
+            console.log(temp.charAt(i));
+        }
+        //4. 문자열의 특정 문자 위치를 출력해주는 함수 -> indexOf(), lastIndexOf()
+        console.log(temp.indexOf('C'),temp.indexOf("z"));
+        //5. 문자열의 특정문자를 짤라내는 함수 -> substring()
+        console.log(temp.substring(3));
+        console.log(temp.substring(3,5));
+        //6. 문자열을 특정문자를 기준으로 배열로 변환하는 함수 -> split();
+        temp="돈까스,칼국수,햄버거,김밥,국밥";
+        console.log(temp);
+        console.log(temp.split(","));
+        document.getElementById("resultContainer").innerHTML=temp.split(',').map(v=>"<h4>"+v+"</h4>").reduce((p,n)=>p+n);
+        //csv방식의 데이터를 가져왔을때 사용이 가능
+        temp="유병승,19,경기도시흥시/n강요한,24,경기도안산시\n유지희,24,경기도안양시";
+        
+        //7. 문자열에 특정문자가 있는지 확인해주는 기능 -> includes()
+        console.log(temp.includes("유지희"));
+        console.log(temp.includes("최헌수"));
+
+        //8. 문자열을 변경해주는 기능 -> replace(), replaceAll()
+        temp="js는 너무너무너무너무 재미있다 하하하하!!";
+        console.log(temp.replace("너무",""));
+        console.log(temp.replaceAll("너무",""));
+
+        //9. 문자열의 양쪽공백을 제거해주는 기능 : trim()
+        temp="유병승               ";
+        console.log(temp.trim());
+
+    </script>
+
+    <h3>숫자처리함수</h3>
+    <script>
+        //Number객체 함수이용하기
+        console.log(Number.MAX_VALUE);
+        console.log(Number.MIN_VALUE);
+        //저장된 값이 정수인지 확인 -> isInteger()
+        temp=10;
+        console.log(Number.isInteger(temp));
+        temp=180.5;
+        console.log(Number.isInteger(temp));
+
+        //숫자연산이 가능한지 확인해주는 함수 -> isNaN()
+        let su="100원";
+        let su2=200;
+        let su3=300;
+        let su4=0;
+        console.log(su-su2 == NaN);
+        console.log(Number.isNaN(su-su2));
+        console.log(Number.isNaN(su2-su3));
+
+        console.log(Number.isFinite(su/su4));
+        console.log(Number.isFinite(su2-su3));
+
+        // console.log(su.isNaN(su-su2));
+
+        //Math 수학적계산이 필요한 기능제공
+        //소수점처리, 랜덤값처리
+        //소수점처리
+        temp=123.167;
+        console.log(Math.floor(temp));//소수점 버림
+        console.log(Math.round(temp));//반올림
+        console.log(Math.ceil(temp));//올림
+
+        //랜덤값
+        console.log(Math.random());
+        console.log(Math.floor(Math.random()*10));//0~9까지 수를 랜덤으로 출력
+        console.log(Math.floor(Math.random()*10)+1);//1~10까지 수를 랜덤으로 출력
+    </script>
+
+    <h3>날짜를 처리하는 객체</h3>
+    <p>
+        Date객체
+    </p>
+    생일 <input type="date" id="inputDate">
+    <button onclick="dateCheck();">날짜확인</button>
+    <script>
+        const dateCheck=()=>{
+            const inputDate=document.getElementById("inputDate").value;
+            console.log(inputDate, typeof inputDate);
+            const dateArr=inputDate.split("-");
+            let d=new Date(dateArr[0],dateArr[1]-1,dateArr[2]);
+            console.log(d);
+            console.log(new Date(Date.parse(inputDate)));
+            console.log(new Date(Date.parse('2000/12/21 16:30')));
+            console.log(d.toDateString());
+            console.log(d.toTimeString());
+            console.log(d.toJSON());
+
+        }
+        const today=new Date();
+        console.log(today);
+        
+        //Date에 저장된 날짜, 시간을 각각 가져오기
+        console.log(today.getFullYear());
+        console.log(today.getMonth()+1);
+        console.log(today.getDate());
+        console.log(today.getHours());
+        console.log(today.getMinutes());
+        console.log(today.getSeconds());
+
+        //원하는 날짜로 Date객체 생성하기
+        let birthDay=new Date(1997,8-1,11);
+        console.log(birthDay);
+    </script>
+    <h3>문자열 인코딩처리하기</h3>
+    <p>
+        escape/unescape : 영문자,숫자, 일부특수기호(@*-_./)를 제외하고 인코딩처리
+        encodeURI/decodeURI : escape에서 일부기호를 제외
+        encodeURIComponent/decodeURICompoent : 알파벳, 숫자를 제외한 모든 문자열을 인코딩처리
+    </p>
+    <button onclick="encodeTest()">인코딩결과</button>
+    <div id="container"></div>
+    <script>
+        const encodeTest=()=>{
+            const url="http://www.naver.com?test=한글입니다.1234!@#$%^&*()-_";
+            let es=escape(url);
+            let uri=encodeURI(url);
+            let component=encodeURIComponent(url);
+            const $container=document.getElementById("container");
+            $container.innerHTML="원본 "+url+"<br>";
+            $container.innerHTML+="escape "+es+"<br>";
+            $container.innerHTML+="encodeURI "+uri+"<br>";
+            $container.innerHTML+="encodeURIComponent "+component+"<br>";
+            $container.innerHTML+="unescape "+unescape(es)+"<br>";
+            $container.innerHTML+="decodeURI "+decodeURI(uri)+"<br>";
+            $container.innerHTML+="decodeURIComponent "+decodeURIComponent(component)+"<br>";
+        }
+    </script>
+
+
+    <h3>eval() : 문자열로 작성된 js코드를 실행해주는 함수</h3>
+    <textarea name="code" id="code" cols="30" rows="10"></textarea>
+    <button onclick="execTest()">실행하기</button>
+    <script>
+        const execTest=()=>{
+            const value=document.getElementById("code").value;
+            console.log(value);
+            eval(value);
+        }
+    </script>
+
+
+
+</body>
+</html>
